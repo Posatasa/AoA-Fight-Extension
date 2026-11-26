@@ -9,6 +9,8 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.Container;
 import net.minecraft.inventory.container.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvents;
 
 public class ArmorTransTableContainer extends Container {
     // Cell centers (in the 215x252 GUI texture) for the input and the four output slots.
@@ -55,9 +57,13 @@ public class ArmorTransTableContainer extends Container {
         }
     }
 
-    /** Consumes one input and lets the tile recompute its previews (which also clears them). */
-    private void consumeInput() {
+    /** Consumes one input, lets the tile recompute its previews, and plays the smithing table sound. */
+    private void consumeInput(PlayerEntity player) {
         this.tile.getInputHandler().extractItem(0, 1, false);
+        if (!player.level.isClientSide) {
+            player.level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.SMITHING_TABLE_USE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        }
     }
 
     @Override
@@ -86,7 +92,7 @@ public class ArmorTransTableContainer extends Container {
                 if (!this.moveItemStackTo(stack, 5, 41, true)) {
                     return ItemStack.EMPTY;
                 }
-                this.consumeInput();
+                this.consumeInput(player);
                 return result;
             } else {
                 // Player inventory -> input slot (AoA3 armor only).

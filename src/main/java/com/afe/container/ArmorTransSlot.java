@@ -5,6 +5,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
 
+import java.util.function.Consumer;
+
 /**
  * A slot in the Armor Trans Table GUI. It carries the geometry of the (large/medium) cell it sits
  * in so the screen can render the item scaled and centered, instead of as a standard 16px icon.
@@ -18,13 +20,13 @@ public class ArmorTransSlot extends SlotItemHandler {
     private final int cellSize;
     private final float itemScale;
     private final boolean input;
-    private final Runnable onTake;
+    private final Consumer<PlayerEntity> onTake;
 
     /** Set only for the duration of the standard render pass, so it draws nothing for this slot. */
     public boolean suppressRender = false;
 
     public ArmorTransSlot(IItemHandler handler, int index, int cellCenterX, int cellCenterY,
-                          int cellSize, float itemScale, boolean input, Runnable onTake) {
+                          int cellSize, float itemScale, boolean input, Consumer<PlayerEntity> onTake) {
         super(handler, index, cellCenterX - 8, cellCenterY - 8);
         this.cellCenterX = cellCenterX;
         this.cellCenterY = cellCenterY;
@@ -47,7 +49,7 @@ public class ArmorTransSlot extends SlotItemHandler {
     @Override
     public ItemStack onTake(PlayerEntity player, ItemStack stack) {
         if (onTake != null) {
-            onTake.run();
+            onTake.accept(player);
         }
         return stack;
     }
