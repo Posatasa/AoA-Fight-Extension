@@ -1,10 +1,10 @@
 {
   "parent": "block/cube",
   "textures": {
-    "particle": "afe:block/armor_trans_table_front",
+    "particle": "afe:block/armor_trans_table_side",
     "down": "afe:block/armor_trans_table_bottom",
     "up": "afe:block/armor_trans_table_top",
-    "north": "afe:block/armor_trans_table_front",
+    "north": "afe:block/armor_trans_table_side",
     "south": "afe:block/armor_trans_table_side",
     "west": "afe:block/armor_trans_table_side",
     "east": "afe:block/armor_trans_table_side"
