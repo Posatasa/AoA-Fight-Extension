@@ -23,6 +23,9 @@ public final class ModItems {
     public static final RegistryObject<Item> ARMOR_TRANS_TABLE = ITEMS.register("armor_trans_table",
             () -> new BlockItem(ModBlocks.ARMOR_TRANS_TABLE.get(), new Item.Properties().tab(TAB)));
 
+    public static final RegistryObject<Item> STARMARK_INGOT = ITEMS.register("starmark_ingot",
+            () -> new Item(new Item.Properties().tab(TAB)));
+
     private ModItems() {
     }
 }

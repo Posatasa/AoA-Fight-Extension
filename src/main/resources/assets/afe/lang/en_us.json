@@ -1,5 +1,6 @@
 {
   "block.afe.armor_trans_table": "Armor Trans Table",
   "gui.afe.armor_trans_table": "Armor Trans Table",
-  "itemGroup.afe": "Armor Trans Table"
+  "itemGroup.afe": "AoA Fight Extension",
+  "item.afe.starmark_ingot": "Starmark Ingot"
 }
