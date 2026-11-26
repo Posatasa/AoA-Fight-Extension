@@ -26,6 +26,12 @@ public final class ModItems {
     public static final RegistryObject<Item> STARMARK_INGOT = ITEMS.register("starmark_ingot",
             () -> new Item(new Item.Properties().tab(TAB)));
 
+    public static final RegistryObject<Item> SUNBLAZE_INGOT = ITEMS.register("sunblaze_ingot",
+            () -> new Item(new Item.Properties().tab(TAB)));
+
+    public static final RegistryObject<Item> MOONBLOOM_INGOT = ITEMS.register("moonbloom_ingot",
+            () -> new Item(new Item.Properties().tab(TAB)));
+
     private ModItems() {
     }
 }
