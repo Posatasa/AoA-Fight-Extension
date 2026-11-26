@@ -4,6 +4,7 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -18,6 +19,16 @@ public final class ModItems {
         public ItemStack makeIcon() {
             return new ItemStack(ModItems.ARMOR_TRANS_TABLE.get());
         }
+
+        /** Explicit order: the table first, then the four celestial ingots (day -> night). */
+        @Override
+        public void fillItemList(NonNullList<ItemStack> items) {
+            items.add(new ItemStack(ModItems.ARMOR_TRANS_TABLE.get()));
+            items.add(new ItemStack(ModItems.SUNBLAZE_INGOT.get()));
+            items.add(new ItemStack(ModItems.TERRAVEIN_INGOT.get()));
+            items.add(new ItemStack(ModItems.MOONBLOOM_INGOT.get()));
+            items.add(new ItemStack(ModItems.STARMARK_INGOT.get()));
+        }
     };
 
     public static final RegistryObject<Item> ARMOR_TRANS_TABLE = ITEMS.register("armor_trans_table",
@@ -30,6 +41,9 @@ public final class ModItems {
             () -> new Item(new Item.Properties().tab(TAB)));
 
     public static final RegistryObject<Item> MOONBLOOM_INGOT = ITEMS.register("moonbloom_ingot",
+            () -> new Item(new Item.Properties().tab(TAB)));
+
+    public static final RegistryObject<Item> TERRAVEIN_INGOT = ITEMS.register("terravein_ingot",
             () -> new Item(new Item.Properties().tab(TAB)));
 
     private ModItems() {
