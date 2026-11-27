@@ -8,16 +8,15 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.Container;
 import net.minecraft.inventory.container.Slot;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.items.SlotItemHandler;
 
 public class CelestialAltarContainer extends Container {
-    // Single free input/output slot, centered in the altar graphic.
-    private static final int SLOT_X = 101;
-    private static final int SLOT_Y = 68;
+    // Single free input/output slot (measured centre of the texture cell, drawn enlarged).
+    private static final int SLOT_CX = 109;
+    private static final int SLOT_CY = 76;
+    private static final float SLOT_SCALE = 1.2F;
 
-    // Uniform grid redrawn into the texture, so these coordinates always line up.
-    private static final int[] PLAYER_X = {15, 37, 59, 81, 103, 125, 147, 169, 191};
-    private static final int[] PLAYER_Y = {133, 157, 181, 212};
+    private static final int[] PLAYER_X = {15, 37, 58, 80, 101, 123, 144, 166, 187};
+    private static final int[] PLAYER_Y = {133, 158, 181, 212};
 
     private final CelestialAltarTile tile;
 
@@ -29,7 +28,7 @@ public class CelestialAltarContainer extends Container {
         super(ModContainers.CELESTIAL_ALTAR.get(), windowId);
         this.tile = tile;
 
-        this.addSlot(new SlotItemHandler(tile.getHandler(), 0, SLOT_X, SLOT_Y));
+        this.addSlot(new CelestialAltarSlot(tile.getHandler(), 0, SLOT_CX, SLOT_CY, SLOT_SCALE));
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
