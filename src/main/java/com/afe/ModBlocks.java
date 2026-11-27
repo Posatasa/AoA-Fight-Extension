@@ -1,6 +1,7 @@
 package com.afe;
 
 import com.afe.block.ArmorTransTableBlock;
+import com.afe.block.CelestialAltarBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraftforge.common.ToolType;
@@ -17,6 +18,13 @@ public final class ModBlocks {
     // pickaxe explicitly (vanilla blocks get this from Forge's internal tool registration).
     public static final RegistryObject<Block> ARMOR_TRANS_TABLE = BLOCKS.register("armor_trans_table",
             () -> new ArmorTransTableBlock(Block.Properties.of(Material.STONE)
+                    .harvestTool(ToolType.PICKAXE)
+                    .harvestLevel(0)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F)));
+
+    public static final RegistryObject<Block> CELESTIAL_ALTAR = BLOCKS.register("celestial_altar",
+            () -> new CelestialAltarBlock(Block.Properties.of(Material.STONE)
                     .harvestTool(ToolType.PICKAXE)
                     .harvestLevel(0)
                     .requiresCorrectToolForDrops()

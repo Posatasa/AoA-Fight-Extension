@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WME",
+    "RCR",
+    "NNN"
+  ],
+  "key": {
+    "W": { "item": "aoa3:wind_rune" },
+    "M": { "item": "aoa3:lunar_rune" },
+    "E": { "item": "aoa3:energy_rune" },
+    "R": { "item": "aoa3:runium_chunk" },
+    "C": { "item": "minecraft:crafting_table" },
+    "N": { "item": "minecraft:netherite_ingot" }
+  },
+  "result": {
+    "item": "afe:celestial_altar"
+  }
+}

@@ -1,6 +1,8 @@
 {
   "block.afe.armor_trans_table": "盔甲转化台",
   "gui.afe.armor_trans_table": "盔甲转化台",
+  "block.afe.celestial_altar": "天象祭坛",
+  "gui.afe.celestial_altar": "天象祭坛",
   "itemGroup.afe": "虚无世界战斗扩展",
   "item.afe.starmark_ingot": "星痕锭",
   "item.afe.sunblaze_ingot": "日耀锭",

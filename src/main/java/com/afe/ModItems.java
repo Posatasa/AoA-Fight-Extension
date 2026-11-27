@@ -20,10 +20,11 @@ public final class ModItems {
             return new ItemStack(ModItems.ARMOR_TRANS_TABLE.get());
         }
 
-        /** Explicit order: the table first, then the four celestial ingots (day -> night). */
+        /** Explicit order: the two work blocks first, then the four celestial ingots (day -> night). */
         @Override
         public void fillItemList(NonNullList<ItemStack> items) {
             items.add(new ItemStack(ModItems.ARMOR_TRANS_TABLE.get()));
+            items.add(new ItemStack(ModItems.CELESTIAL_ALTAR.get()));
             items.add(new ItemStack(ModItems.SUNBLAZE_INGOT.get()));
             items.add(new ItemStack(ModItems.TERRAVEIN_INGOT.get()));
             items.add(new ItemStack(ModItems.MOONBLOOM_INGOT.get()));
@@ -33,6 +34,9 @@ public final class ModItems {
 
     public static final RegistryObject<Item> ARMOR_TRANS_TABLE = ITEMS.register("armor_trans_table",
             () -> new BlockItem(ModBlocks.ARMOR_TRANS_TABLE.get(), new Item.Properties().tab(TAB)));
+
+    public static final RegistryObject<Item> CELESTIAL_ALTAR = ITEMS.register("celestial_altar",
+            () -> new BlockItem(ModBlocks.CELESTIAL_ALTAR.get(), new Item.Properties().tab(TAB)));
 
     public static final RegistryObject<Item> STARMARK_INGOT = ITEMS.register("starmark_ingot",
             () -> new Item(new Item.Properties().tab(TAB)));
