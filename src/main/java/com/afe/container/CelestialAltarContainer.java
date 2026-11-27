@@ -15,8 +15,8 @@ public class CelestialAltarContainer extends Container {
     private static final int SLOT_CY = 76;
     private static final float SLOT_SCALE = 1.2F;
 
-    private static final int[] PLAYER_X = {16, 38, 59, 81, 102, 124, 145, 167, 189};
-    private static final int[] PLAYER_Y = {133, 156, 180, 211};
+    private static final int[] PLAYER_X = {15, 36, 58, 79, 101, 122, 144, 165, 187};
+    private static final int[] PLAYER_Y = {132, 156, 179, 210};
 
     private final CelestialAltarTile tile;
 
