@@ -3,6 +3,7 @@ package com.afe;
 import com.afe.block.ArmorTransTableBlock;
 import com.afe.block.CelestialAltarBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraftforge.common.ToolType;
 import net.minecraftforge.fml.RegistryObject;
@@ -23,12 +24,13 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(3.5F)));
 
+    // Wooden altar: same block stats as the crafting table, axe preferred but any tool can mine it
+    // (no requiresCorrectToolForDrops), and it is not added to the flammable registry.
     public static final RegistryObject<Block> CELESTIAL_ALTAR = BLOCKS.register("celestial_altar",
-            () -> new CelestialAltarBlock(Block.Properties.of(Material.STONE)
-                    .harvestTool(ToolType.PICKAXE)
-                    .harvestLevel(0)
-                    .requiresCorrectToolForDrops()
-                    .strength(3.5F)));
+            () -> new CelestialAltarBlock(Block.Properties.of(Material.WOOD)
+                    .harvestTool(ToolType.AXE)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)));
 
     private ModBlocks() {
     }
