@@ -11,12 +11,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.SlotItemHandler;
 
 public class CelestialAltarContainer extends Container {
-    // Single free input/output slot, centered in the altar graphic.
-    private static final int SLOT_X = 100;
+    // Single free input/output slot, centered in the altar graphic
+    // (texture fill centre 109,76 -> x/y = centre - 8 because items render at slot.x).
+    private static final int SLOT_X = 101;
     private static final int SLOT_Y = 68;
 
-    private static final int[] PLAYER_X = {15, 37, 58, 80, 101, 123, 143, 165, 186};
-    private static final int[] PLAYER_Y = {132, 156, 179, 210};
+    // Measured per-slot centres of the (irregular, AI-generated) texture, minus 8.
+    private static final int[] PLAYER_X = {15, 37, 58, 80, 101, 123, 144, 166, 187};
+    private static final int[] PLAYER_Y = {132, 157, 180, 211};
 
     private final CelestialAltarTile tile;
 
