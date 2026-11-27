@@ -13,10 +13,10 @@ import net.minecraftforge.items.SlotItemHandler;
 public class CelestialAltarContainer extends Container {
     // Single free input/output slot, centered in the altar graphic.
     private static final int SLOT_X = 100;
-    private static final int SLOT_Y = 68;
+    private static final int SLOT_Y = 67;
 
-    private static final int[] PLAYER_X = {15, 37, 58, 80, 101, 123, 144, 166, 187};
-    private static final int[] PLAYER_Y = {132, 156, 179, 210};
+    private static final int[] PLAYER_X = {14, 36, 57, 79, 100, 122, 143, 165, 186};
+    private static final int[] PLAYER_Y = {131, 155, 178, 209};
 
     private final CelestialAltarTile tile;
 
