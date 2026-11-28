@@ -135,7 +135,7 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             int local = t % PHASE;
             if (local < RING_SHRINK) {
                 double progress = (double) local / RING_SHRINK;
-                double radius = 1.5D * (1.0D - progress);
+                double radius = 3.5D * (1.0D - progress);
                 spawnRing(world, cx, cy, cz, radius, ring);
             } else if (local == RING_SHRINK) {
                 spawnSparks(world, cx, cy, cz, ring);
@@ -154,27 +154,52 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
 
     private void spawnRing(ServerWorld world, double cx, double cy, double cz, double radius, int ring) {
         float[] rgb = RING_COLORS[ring];
-        RedstoneParticleData data = new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.0F);
-        int points = 20;
+        RedstoneParticleData data = new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.2F);
+        int points = 28;
         for (int i = 0; i < points; i++) {
             double angle = Math.PI * 2.0D * i / points;
             double x = cx + Math.cos(angle) * radius;
             double z = cz + Math.sin(angle) * radius;
             world.sendParticles(data, x, cy, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
+
+        // Three rotating light arms spiralling upward from the altar.
+        double spin = this.ritualTicks * 0.35D;
+        for (int k = 0; k < 3; k++) {
+            double angle = spin + k * (Math.PI * 2.0D / 3.0D);
+            double r = 0.8D + (this.ritualTicks % 18) * 0.03D;
+            double h = 0.25D + (this.ritualTicks % 18) * 0.08D;
+            world.sendParticles(ParticleTypes.END_ROD,
+                    cx + Math.cos(angle) * r, cy + h, cz + Math.sin(angle) * r,
+                    1, 0.0D, 0.01D, 0.0D, 0.0D);
+        }
+
+        // Thin column rising straight up in the centre.
+        world.sendParticles(ParticleTypes.FLAME, cx, cy + 0.2D, cz, 2, 0.06D, 0.5D, 0.06D, 0.02D);
     }
 
     private void spawnSparks(ServerWorld world, double cx, double cy, double cz, int ring) {
         float[] rgb = RING_COLORS[ring];
-        RedstoneParticleData data = new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.0F);
-        world.sendParticles(data, cx, cy, cz, 24, 0.25D, 0.05D, 0.25D, 0.35D);
-        world.sendParticles(ParticleTypes.FLAME, cx, cy, cz, 12, 0.2D, 0.05D, 0.2D, 0.25D);
+        RedstoneParticleData data = new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.2F);
+        world.sendParticles(data, cx, cy, cz, 40, 0.4D, 0.1D, 0.4D, 0.5D);
+        world.sendParticles(ParticleTypes.FLAME, cx, cy, cz, 24, 0.35D, 0.1D, 0.35D, 0.4D);
+        world.sendParticles(ParticleTypes.LAVA, cx, cy, cz, 6, 0.25D, 0.05D, 0.25D, 0.25D);
     }
 
     private void spawnSun(ServerWorld world, double cx, double cy, double cz) {
-        world.sendParticles(ParticleTypes.END_ROD, cx, cy + 0.35D, cz, 48, 0.7D, 0.2D, 0.7D, 0.04D);
-        world.sendParticles(ParticleTypes.FLAME, cx, cy + 0.35D, cz, 40, 0.6D, 0.2D, 0.6D, 0.08D);
-        world.sendParticles(ParticleTypes.LAVA, cx, cy + 0.35D, cz, 8, 0.35D, 0.15D, 0.35D, 0.1D);
+        // Bright core.
+        world.sendParticles(ParticleTypes.END_ROD, cx, cy + 0.4D, cz, 64, 0.9D, 0.3D, 0.9D, 0.05D);
+        world.sendParticles(ParticleTypes.FLAME, cx, cy + 0.4D, cz, 56, 0.8D, 0.3D, 0.8D, 0.1D);
+        world.sendParticles(ParticleTypes.LAVA, cx, cy + 0.4D, cz, 12, 0.45D, 0.2D, 0.45D, 0.15D);
+        // Corona rays.
+        for (int i = 0; i < 12; i++) {
+            double a = Math.PI * 2.0D * i / 12.0D;
+            for (double r = 1.2D; r <= 2.4D; r += 0.4D) {
+                world.sendParticles(ParticleTypes.END_ROD,
+                        cx + Math.cos(a) * r, cy + 0.4D, cz + Math.sin(a) * r,
+                        1, 0.0D, 0.02D, 0.0D, 0.0D);
+            }
+        }
     }
 
     // -------------------------------------------------------------- container
