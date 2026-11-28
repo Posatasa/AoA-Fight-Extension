@@ -61,6 +61,11 @@ public class CelestialAltarScreen extends ContainerScreen<CelestialAltarContaine
         if (this.hoveredSlot instanceof CelestialAltarSlot && this.hoveredSlot.hasItem()) {
             this.renderTooltip(ms, this.hoveredSlot.getItem(), mouseX, mouseY);
         }
+        // Player inventory tooltips (ContainerScreen's own render pass does not draw them here).
+        if (this.hoveredSlot != null && !(this.hoveredSlot instanceof CelestialAltarSlot)
+                && this.hoveredSlot.hasItem()) {
+            this.renderTooltip(ms, this.hoveredSlot.getItem(), mouseX, mouseY);
+        }
     }
 
     private void renderScaledItem(MatrixStack ms, ItemStack stack, int centerX, int centerY, float scale) {
