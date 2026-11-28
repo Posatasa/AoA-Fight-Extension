@@ -53,6 +53,8 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Soft JEI integration only: compiled against a local JEI jar, never bundled or required at runtime.
+    compileOnly files('D:/MC/versions/1.16.5-Forge_36.2.34/mods/jei-1.16.5-7.8.0.1009.jar')
 }
 
 processResources {

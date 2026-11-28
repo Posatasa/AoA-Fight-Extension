@@ -10,7 +10,9 @@ authors="${mod_authors}"
 description='''
 AoA Fight Extension - an add-on for Advent of Ascension 3 (Minecraft 1.16.5, AoA3 3.6.11).
 
-Features are added incrementally; this build includes the Armor Trans Table.
+Features: the Armor Trans Table, the Celestial Altar with four sky rituals, and the celestial
+ingots (Sunblaze, Moonbloom, Starmark, Terravein). JEI description pages are provided when JEI
+is installed, but JEI is not required.
 '''
 
 [[dependencies.${mod_id}]]

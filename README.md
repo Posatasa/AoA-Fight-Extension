@@ -6,4 +6,4 @@ Add-on for **Advent of Ascension 3** (Minecraft 1.16.5 · Forge 36.2.34 · AoA3 
 
 ## Download / 下载
 
-- [afe-1.0.0.jar](dist/afe-1.0.0.jar)
+- [afe-1.0.1.jar](dist/afe-1.0.1.jar)

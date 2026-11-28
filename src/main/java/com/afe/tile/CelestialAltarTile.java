@@ -107,6 +107,15 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             {1.00F, 0.82F, 0.95F},
     };
 
+    // ---- star timeline ----
+    private static final int TYPE_STAR = 3;
+    private static final int STAR_APPEAR = 20;
+    private static final int STAR_HOLD = 40;
+    private static final int STAR_BURST = 12;
+    private static final int STAR_HOLD_END = STAR_APPEAR + STAR_HOLD;
+    private static final int STAR_TOTAL = STAR_HOLD_END + STAR_BURST;
+    private static final double STAR_RADIUS = 2.4D;
+
     private final ItemStackHandler handler = new ItemStackHandler(1) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -161,7 +170,7 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         } else if (this.level.canSeeSky(this.worldPosition.above())) {
             type = TYPE_MOON;
         } else {
-            return;
+            type = TYPE_STAR;
         }
         ItemStack stack = this.handler.getStackInSlot(0);
         if (stack.isEmpty() || !stack.getItem().is(METAL)) {
@@ -172,8 +181,10 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             result = ModItems.SUNBLAZE_INGOT.get();
         } else if (type == TYPE_EARTH) {
             result = ModItems.TERRAVEIN_INGOT.get();
-        } else {
+        } else if (type == TYPE_MOON) {
             result = ModItems.MOONBLOOM_INGOT.get();
+        } else {
+            result = ModItems.STARMARK_INGOT.get();
         }
         this.handler.setStackInSlot(0, new ItemStack(result, stack.getCount()));
         this.ritualType = type;
@@ -199,8 +210,10 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             total = SUN_TOTAL;
         } else if (this.ritualType == TYPE_EARTH) {
             total = EARTH_TOTAL;
-        } else {
+        } else if (this.ritualType == TYPE_MOON) {
             total = MOON_TOTAL;
+        } else {
+            total = STAR_TOTAL;
         }
         if (t >= total) {
             this.ritualTicks = -1;
@@ -215,8 +228,10 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             tickSun(world, cx, cy, cz, t);
         } else if (this.ritualType == TYPE_EARTH) {
             tickEarth(world, cx, cy, cz, t);
-        } else {
+        } else if (this.ritualType == TYPE_MOON) {
             tickMoon(world, cx, cy, cz, t);
+        } else {
+            tickStar(world, cx, cy, cz, t);
         }
 
         this.ritualTicks++;
@@ -434,6 +449,99 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
                         cx + gx, baseY + gy, cz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
             }
         }
+    }
+
+    // -------------------------------------------------------------- star ritual
+
+    private void tickStar(ServerWorld world, double cx, double cy, double cz, int t) {
+        if (t < STAR_APPEAR) {
+            double progress = (double) t / STAR_APPEAR;
+            double radius = STAR_RADIUS * progress;
+            spawnStarDome(world, cx, cy, cz, radius, (t * 0.02F) % 1.0F);
+            spawnStarMotes(world, cx, cy, cz, radius, 3);
+        } else if (t < STAR_HOLD_END) {
+            spawnStarDome(world, cx, cy, cz, STAR_RADIUS, (t * 0.03F) % 1.0F);
+            spawnStarMotes(world, cx, cy, cz, STAR_RADIUS, 4);
+            if (t % 4 == 0) {
+                spawnStarEject(world, cx, cy, cz, STAR_RADIUS);
+            }
+        } else {
+            int local = t - STAR_HOLD_END;
+            if (local == 0) {
+                world.sendParticles(ParticleTypes.END_ROD, cx, cy + 0.6D, cz, 90, 1.0D, 0.8D, 1.0D, 0.5D);
+                world.sendParticles(ParticleTypes.FIREWORK, cx, cy + 0.6D, cz, 40, 0.8D, 0.8D, 0.8D, 0.4D);
+                playRitualSound(world, SoundEvents.ENDER_EYE_LAUNCH);
+            }
+            double shrink = 1.0D - local / (double) STAR_BURST;
+            spawnStarDome(world, cx, cy, cz, STAR_RADIUS * Math.max(0.0D, shrink), 0.8F);
+        }
+    }
+
+    /** A colour-cycling upper hemisphere centred on the altar. */
+    private void spawnStarDome(ServerWorld world, double cx, double cy, double cz, double radius, float hue) {
+        if (radius <= 0.05D) {
+            return;
+        }
+        float[] rgb = hsv(hue, 0.55F, 1.0F);
+        RedstoneParticleData data = new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.0F);
+        int bands = 4;
+        int perBand = 10;
+        for (int lat = 0; lat < bands; lat++) {
+            double phi = (Math.PI / 2.0D) * (lat + 0.5D) / bands;
+            double ringR = radius * Math.sin(phi);
+            double ringY = radius * Math.cos(phi) * 0.7D;
+            for (int lon = 0; lon < perBand; lon++) {
+                double theta = Math.PI * 2.0D * lon / perBand + lat * 0.4D;
+                world.sendParticles(data,
+                        cx + Math.cos(theta) * ringR, cy + ringY, cz + Math.sin(theta) * ringR,
+                        1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
+        }
+    }
+
+    /** Faint motes drifting inside the dome. */
+    private void spawnStarMotes(ServerWorld world, double cx, double cy, double cz, double radius, int count) {
+        for (int i = 0; i < count; i++) {
+            double rx = (world.random.nextDouble() - 0.5D) * radius * 1.6D;
+            double ry = world.random.nextDouble() * radius * 0.8D;
+            double rz = (world.random.nextDouble() - 0.5D) * radius * 1.6D;
+            world.sendParticles(ParticleTypes.END_ROD, cx + rx, cy + ry, cz + rz, 1,
+                    (world.random.nextDouble() - 0.5D) * 0.02D,
+                    (world.random.nextDouble() - 0.5D) * 0.02D,
+                    (world.random.nextDouble() - 0.5D) * 0.02D, 0.0D);
+        }
+    }
+
+    /** A single little star shooting out of the dome. */
+    private void spawnStarEject(ServerWorld world, double cx, double cy, double cz, double radius) {
+        double theta = world.random.nextDouble() * Math.PI * 2.0D;
+        double phi = world.random.nextDouble() * Math.PI * 0.5D;
+        double x = cx + Math.cos(theta) * Math.cos(phi) * radius;
+        double y = cy + Math.sin(phi) * radius;
+        double z = cz + Math.sin(theta) * Math.cos(phi) * radius;
+        world.sendParticles(ParticleTypes.END_ROD, x, y, z, 1,
+                (x - cx) * 0.06D, (y - cy) * 0.06D, (z - cz) * 0.06D, 0.0D);
+    }
+
+    private static float[] hsv(float hue, float sat, float val) {
+        float h = (hue - (float) Math.floor(hue)) * 6.0F;
+        int i = (int) Math.floor(h);
+        float f = h - i;
+        float p = val * (1.0F - sat);
+        float q = val * (1.0F - sat * f);
+        float t = val * (1.0F - sat * (1.0F - f));
+        float r;
+        float g;
+        float b;
+        switch (i % 6) {
+            case 0: r = val; g = t; b = p; break;
+            case 1: r = q; g = val; b = p; break;
+            case 2: r = p; g = val; b = t; break;
+            case 3: r = p; g = q; b = val; break;
+            case 4: r = t; g = p; b = val; break;
+            default: r = val; g = p; b = q; break;
+        }
+        return new float[]{r, g, b};
     }
 
     private void playRitualSound(ServerWorld world, SoundEvent sound) {

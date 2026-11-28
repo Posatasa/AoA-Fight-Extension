@@ -7,5 +7,9 @@
   "item.afe.starmark_ingot": "Starmark Ingot",
   "item.afe.sunblaze_ingot": "Sunblaze Ingot",
   "item.afe.moonbloom_ingot": "Moonbloom Ingot",
-  "item.afe.terravein_ingot": "Terravein Ingot"
+  "item.afe.terravein_ingot": "Terravein Ingot",
+  "description.jei.afe.starmark_ingot": "Night, with the sky above the Celestial Altar blocked by a non-air block. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Starmark Ingot.",
+  "description.jei.afe.sunblaze_ingot": "Daytime, with the Celestial Altar at Y >= 120. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Sunblaze Ingot.",
+  "description.jei.afe.moonbloom_ingot": "Night, with the sky above the Celestial Altar visible. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Moonbloom Ingot.",
+  "description.jei.afe.terravein_ingot": "Daytime, with the Celestial Altar at Y <= 50. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Terravein Ingot."
 }
