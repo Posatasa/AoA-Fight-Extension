@@ -47,4 +47,16 @@ public class CelestialAltarBlock extends Block implements ITileEntityProvider {
         }
         super.onRemove(state, world, pos, newState, isMoving);
     }
+
+    @Override
+    public void neighborChanged(BlockState state, World world, BlockPos pos, Block block, BlockPos fromPos,
+                                boolean isMoving) {
+        if (!world.isClientSide) {
+            TileEntity te = world.getBlockEntity(pos);
+            if (te instanceof CelestialAltarTile) {
+                ((CelestialAltarTile) te).onRedstoneChanged(world.hasNeighborSignal(pos));
+            }
+        }
+        super.neighborChanged(state, world, pos, block, fromPos, isMoving);
+    }
 }
