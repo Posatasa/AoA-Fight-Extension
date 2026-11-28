@@ -1,15 +1,18 @@
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net/' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
         maven { url = 'https://bmclapi2.bangbang93.com/maven/' }
         mavenCentral()
     }
     dependencies {
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
 }
 
 apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'org.spongepowered.mixin'
 
 version = mod_version
 group = mod_group
@@ -45,6 +48,11 @@ minecraft {
     }
 }
 
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
 repositories {
     maven { url = 'https://maven.minecraftforge.net/' }
     maven { url = 'https://bmclapi2.bangbang93.com/maven/' }
@@ -53,8 +61,11 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     // Soft JEI integration only: compiled against a local JEI jar, never bundled or required at runtime.
     compileOnly files('D:/MC/versions/1.16.5-Forge_36.2.34/mods/jei-1.16.5-7.8.0.1009.jar')
+    // AoA3 as a compile-only dependency so the sword mixin target resolves. Never bundled.
+    compileOnly files('D:/ao0a/AoA3-1.16.5-3.6.11.jar')
 }
 
 processResources {
@@ -81,6 +92,7 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.fork = true
     options.forkOptions.jvmArgs += ['-Duser.language=en', '-Dfile.encoding=UTF-8']
+    options.compilerArgs += ["-AoutRefMapFile=${buildDir}/resources/main/${mod_id}.refmap.json"]
 }
 
 // Copy the reobfuscated jar into dist/ so a ready-to-use file can be committed and downloaded.

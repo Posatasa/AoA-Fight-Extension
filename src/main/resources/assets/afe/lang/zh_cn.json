@@ -8,6 +8,8 @@
   "item.afe.sunblaze_ingot": "日耀锭",
   "item.afe.moonbloom_ingot": "月华锭",
   "item.afe.terravein_ingot": "地脉锭",
+  "gui.afe.rune_slots": "符文槽位：%s",
+  "gui.afe.rune_empty": "空",
   "description.jei.afe.starmark_ingot": "夜晚，天象祭坛上方被非空气方块遮挡天空。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出星痕锭。",
   "description.jei.afe.sunblaze_ingot": "白天，天象祭坛位于 Y ≥ 120 处。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出日耀锭。",
   "description.jei.afe.moonbloom_ingot": "夜晚，天象祭坛上方可见天空。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出月华锭。",
