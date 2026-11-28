@@ -84,6 +84,29 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             {0.78F, 0.37F, 0.08F},
     };
 
+    // ---- moon timeline ----
+    private static final int TYPE_MOON = 2;
+    private static final int MOON_RINGS = 5;
+    private static final int MOON_GROW = 8;
+    private static final int MOON_HOLD = 8;
+    private static final int MOON_SCATTER = 8;
+    private static final int MOON_CRESCENT = 36;
+    private static final int MOON_GROW_END = MOON_RINGS * MOON_GROW;
+    private static final int MOON_HOLD_END = MOON_GROW_END + MOON_HOLD;
+    private static final int MOON_SCATTER_END = MOON_HOLD_END + MOON_SCATTER;
+    private static final int MOON_TOTAL = MOON_SCATTER_END + MOON_CRESCENT;
+
+    private static final double[] MOON_RADII = {1.0D, 1.6D, 2.2D, 2.8D, 3.4D};
+
+    /** Dreamy moon palette: pale blue, lavender, lilac, ice blue, rose. */
+    private static final float[][] MOON_COLORS = {
+            {0.72F, 0.80F, 1.00F},
+            {0.82F, 0.74F, 1.00F},
+            {0.95F, 0.78F, 0.98F},
+            {0.70F, 0.88F, 1.00F},
+            {1.00F, 0.82F, 0.95F},
+    };
+
     private final ItemStackHandler handler = new ItemStackHandler(1) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -125,15 +148,18 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         if (ritualTicks >= 0) {
             return;
         }
-        if (!this.level.isDay()) {
-            return;
-        }
         int y = this.worldPosition.getY();
         int type;
-        if (y >= 120) {
-            type = TYPE_SUN;
-        } else if (y <= 50) {
-            type = TYPE_EARTH;
+        if (this.level.isDay()) {
+            if (y >= 120) {
+                type = TYPE_SUN;
+            } else if (y <= 50) {
+                type = TYPE_EARTH;
+            } else {
+                return;
+            }
+        } else if (this.level.canSeeSky(this.worldPosition.above())) {
+            type = TYPE_MOON;
         } else {
             return;
         }
@@ -141,7 +167,14 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         if (stack.isEmpty() || !stack.getItem().is(METAL)) {
             return;
         }
-        Item result = type == TYPE_SUN ? ModItems.SUNBLAZE_INGOT.get() : ModItems.TERRAVEIN_INGOT.get();
+        Item result;
+        if (type == TYPE_SUN) {
+            result = ModItems.SUNBLAZE_INGOT.get();
+        } else if (type == TYPE_EARTH) {
+            result = ModItems.TERRAVEIN_INGOT.get();
+        } else {
+            result = ModItems.MOONBLOOM_INGOT.get();
+        }
         this.handler.setStackInSlot(0, new ItemStack(result, stack.getCount()));
         this.ritualType = type;
         this.ritualTicks = 0;
@@ -161,7 +194,14 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         }
         ServerWorld world = (ServerWorld) this.level;
         int t = this.ritualTicks;
-        int total = this.ritualType == TYPE_SUN ? SUN_TOTAL : EARTH_TOTAL;
+        int total;
+        if (this.ritualType == TYPE_SUN) {
+            total = SUN_TOTAL;
+        } else if (this.ritualType == TYPE_EARTH) {
+            total = EARTH_TOTAL;
+        } else {
+            total = MOON_TOTAL;
+        }
         if (t >= total) {
             this.ritualTicks = -1;
             return;
@@ -173,8 +213,10 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
 
         if (this.ritualType == TYPE_SUN) {
             tickSun(world, cx, cy, cz, t);
-        } else {
+        } else if (this.ritualType == TYPE_EARTH) {
             tickEarth(world, cx, cy, cz, t);
+        } else {
+            tickMoon(world, cx, cy, cz, t);
         }
 
         this.ritualTicks++;
@@ -308,6 +350,90 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             }
         }
         world.sendParticles(ParticleTypes.END_ROD, cx, centerY, cz, 16, 0.7D, 0.7D, 0.7D, 0.03D);
+    }
+
+    // -------------------------------------------------------------- moon ritual
+
+    private void tickMoon(ServerWorld world, double cx, double cy, double cz, int t) {
+        if (t < MOON_GROW_END) {
+            int ring = t / MOON_GROW;
+            int local = t % MOON_GROW;
+            double radius = MOON_RADII[ring] * (local / (double) MOON_GROW);
+            spawnMoonRing(world, cx, cy, cz, radius, ring);
+            for (int i = 0; i < ring; i++) {
+                spawnMoonRing(world, cx, cy, cz, MOON_RADII[i], i);
+            }
+        } else if (t < MOON_HOLD_END) {
+            for (int i = 0; i < MOON_RINGS; i++) {
+                spawnMoonRing(world, cx, cy, cz, MOON_RADII[i], i);
+            }
+        } else if (t < MOON_SCATTER_END) {
+            scatterMoonRings(world, cx, cy, cz);
+        } else {
+            int local = t - MOON_SCATTER_END;
+            if (local == 0 || local == MOON_CRESCENT / 2) {
+                spawnCrescent(world, cx, cy, cz);
+            }
+            if (local == 0) {
+                playRitualSound(world, SoundEvents.ENCHANTMENT_TABLE_USE);
+            }
+            if (local % 6 == 0) {
+                world.sendParticles(ParticleTypes.END_ROD, cx, cy + 1.6D, cz, 3, 0.5D, 0.5D, 0.1D, 0.01D);
+            }
+        }
+    }
+
+    private void spawnMoonRing(ServerWorld world, double cx, double cy, double cz, double radius, int ring) {
+        float[] rgb = MOON_COLORS[ring];
+        RedstoneParticleData data = new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.0F);
+        int points = 24;
+        for (int i = 0; i < points; i++) {
+            double angle = Math.PI * 2.0D * i / points;
+            world.sendParticles(data,
+                    cx + Math.cos(angle) * radius, cy, cz + Math.sin(angle) * radius,
+                    1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+    }
+
+    private void scatterMoonRings(ServerWorld world, double cx, double cy, double cz) {
+        for (int r = 0; r < MOON_RINGS; r++) {
+            float[] rgb = MOON_COLORS[r];
+            RedstoneParticleData data = new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.0F);
+            int points = 16;
+            double radius = MOON_RADII[r];
+            for (int i = 0; i < points; i++) {
+                double angle = Math.PI * 2.0D * i / points;
+                double x = cx + Math.cos(angle) * radius;
+                double z = cz + Math.sin(angle) * radius;
+                world.sendParticles(data, x, cy, z, 1,
+                        Math.cos(angle) * 0.15D, 0.12D, Math.sin(angle) * 0.15D, 0.0D);
+            }
+        }
+        world.sendParticles(ParticleTypes.END_ROD, cx, cy + 0.3D, cz, 12, 1.0D, 0.3D, 1.0D, 0.02D);
+    }
+
+    /** A pink-purple crescent in the XY plane, hovering above the altar. */
+    private void spawnCrescent(ServerWorld world, double cx, double cy, double cz) {
+        double baseY = cy + 1.6D;
+        double r = 1.1D;
+        double offset = 0.5D;
+        double step = 0.1D;
+        for (double gx = -r; gx <= r; gx += step) {
+            for (double gy = -r; gy <= r; gy += step) {
+                if (gx * gx + gy * gy > r * r) {
+                    continue;
+                }
+                double dx = gx - offset;
+                if (dx * dx + gy * gy < r * r) {
+                    continue;
+                }
+                float[] rgb = (gx + gy > 0)
+                        ? new float[]{1.00F, 0.75F, 0.95F}
+                        : new float[]{0.95F, 0.60F, 1.00F};
+                world.sendParticles(new RedstoneParticleData(rgb[0], rgb[1], rgb[2], 1.0F),
+                        cx + gx, baseY + gy, cz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
+        }
     }
 
     private void playRitualSound(ServerWorld world, SoundEvent sound) {
