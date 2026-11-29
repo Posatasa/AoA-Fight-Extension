@@ -34,10 +34,11 @@ public final class ModBlocks {
                     .sound(SoundType.WOOD)));
 
     public static final RegistryObject<Block> INSCRIPTION_WORKBENCH = BLOCKS.register("inscription_workbench",
-            () -> new InscriptionWorkbenchBlock(Block.Properties.of(Material.WOOD)
-                    .harvestTool(ToolType.AXE)
-                    .strength(2.5F)
-                    .sound(SoundType.WOOD)));
+            () -> new InscriptionWorkbenchBlock(Block.Properties.of(Material.STONE)
+                    .harvestTool(ToolType.PICKAXE)
+                    .harvestLevel(0)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F)));
 
     private ModBlocks() {
     }

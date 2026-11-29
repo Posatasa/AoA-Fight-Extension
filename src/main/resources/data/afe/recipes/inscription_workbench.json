@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "NIW",
+    "RDT"
+  ],
+  "key": {
+    "S": { "item": "afe:sunblaze_ingot" },
+    "N": { "item": "aoa3:wind_rune" },
+    "W": { "item": "aoa3:water_rune" },
+    "I": { "item": "aoa3:infusion_table" },
+    "R": { "item": "aoa3:carved_rune_of_reality" },
+    "D": { "item": "minecraft:diamond" },
+    "T": { "item": "aoa3:carved_rune_of_travel" }
+  },
+  "result": {
+    "item": "afe:inscription_workbench"
+  }
+}
