@@ -64,6 +64,18 @@ public final class RuneInscription {
 
     /** Extension point called from the sword mixin on every successful melee hit. */
     public static void onSwordHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        // Rune effects are not defined yet. This is the hook the inscription workbench will drive.
+        RuneEffects.onHit(attacker, target, getRunes(stack));
+    }
+
+    /**
+     * The registered rune ids inscribed on the stack, one per slot (empty string = empty slot).
+     */
+    public static java.util.List<String> getRunes(ItemStack stack) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        int slots = slots(stack);
+        for (int i = 0; i < slots; i++) {
+            out.add(getRuneId(stack, i));
+        }
+        return out;
     }
 }
