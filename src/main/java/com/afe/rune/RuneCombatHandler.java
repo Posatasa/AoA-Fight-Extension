@@ -52,8 +52,6 @@ public final class RuneCombatHandler {
                 if (consumeEnergy(player, (int) (15 * s))) {
                     damage += 10.0F * s;
                 }
-            } else if ("aoa3:distortion_rune".equals(rune)) {
-                damage *= 1.5F;
             }
         }
         event.setAmount(damage);
