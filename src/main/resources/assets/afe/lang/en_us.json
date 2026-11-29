@@ -15,5 +15,19 @@
   "description.jei.afe.starmark_ingot": "Night, with the sky above the Celestial Altar blocked by a non-air block. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Starmark Ingot.",
   "description.jei.afe.sunblaze_ingot": "Daytime, with the Celestial Altar at Y >= 120. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Sunblaze Ingot.",
   "description.jei.afe.moonbloom_ingot": "Night, with the sky above the Celestial Altar visible. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Moonbloom Ingot.",
-  "description.jei.afe.terravein_ingot": "Daytime, with the Celestial Altar at Y <= 50. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Terravein Ingot."
+  "description.jei.afe.terravein_ingot": "Daytime, with the Celestial Altar at Y <= 50. Put any AoA3 metal ingot in the altar and power it with redstone to condense a Terravein Ingot.",
+  "description.jei.afe.compass_rune": "Inscription: hitting the same target again deals extra damage. Multiplier = 0.6 + 0.5 x inscription strength (1.1x at strength 1, about 1.72x at strength 5).",
+  "description.jei.afe.distortion_rune": "Inscription: every attack is a critical hit, but you can no longer perform sweep or knockback attacks.",
+  "description.jei.afe.energy_rune": "Inscription: on hit, spend Energy to deal extra damage. 15 Energy for 10 damage per strength (strength 1 values).",
+  "description.jei.afe.fire_rune": "Inscription: sets the target on fire, burning longer with inscription strength (1.5s at strength 1).",
+  "description.jei.afe.kinetic_rune": "Inscription: on hit, propel yourself forward.",
+  "description.jei.afe.life_rune": "Inscription: chance to heal 2 HP on hit (20% per strength).",
+  "description.jei.afe.lunar_rune": "Inscription: applies Levitation. Level equals the inscription level; duration is 30 ticks x level.",
+  "description.jei.afe.poison_rune": "Inscription: applies Poison. Level equals the inscription level; duration is 30 ticks x level.",
+  "description.jei.afe.power_rune": "Inscription: while held in the main hand, grants +2 attack damage per inscription level.",
+  "description.jei.afe.storm_rune": "Inscription: while held in the main hand, grants +0.05 attack speed per inscription level.",
+  "description.jei.afe.strike_rune": "Inscription: applies Weakness. Level equals the inscription level; duration is 30 ticks x level.",
+  "description.jei.afe.water_rune": "Inscription: applies Slowness. Level equals the inscription level; duration is 30 ticks x level.",
+  "description.jei.afe.wind_rune": "Inscription: knocks the target back. Strength 1 is roughly Knockback II.",
+  "description.jei.afe.wither_rune": "Inscription: applies Wither. Level equals the inscription level; duration is 30 ticks x level."
 }

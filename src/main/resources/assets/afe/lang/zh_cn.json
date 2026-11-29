@@ -15,5 +15,19 @@
   "description.jei.afe.starmark_ingot": "夜晚，天象祭坛上方被非空气方块遮挡天空。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出星痕锭。",
   "description.jei.afe.sunblaze_ingot": "白天，天象祭坛位于 Y ≥ 120 处。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出日耀锭。",
   "description.jei.afe.moonbloom_ingot": "夜晚，天象祭坛上方可见天空。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出月华锭。",
-  "description.jei.afe.terravein_ingot": "白天，天象祭坛位于 Y ≤ 50 处。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出地脉锭。"
+  "description.jei.afe.terravein_ingot": "白天，天象祭坛位于 Y ≤ 50 处。将任意 AoA3 金属锭放入祭坛，接入红石信号即可凝练出地脉锭。",
+  "description.jei.afe.compass_rune": "铭刻：重复命中同一目标时额外增伤。倍率 = 0.6 + 0.5 × 铭刻强度（强度 1 时 1.1 倍，强度 5 时约 1.72 倍）。",
+  "description.jei.afe.distortion_rune": "铭刻：每次攻击必定暴击，但无法进行横扫或击退攻击。",
+  "description.jei.afe.energy_rune": "铭刻：命中时消耗能量提高伤害。每点强度为 15 能量 / 10 伤害（强度 1 数值）。",
+  "description.jei.afe.fire_rune": "铭刻：命中点燃目标，铭刻强度越高燃烧越久（强度 1 时 1.5 秒）。",
+  "description.jei.afe.kinetic_rune": "铭刻：命中时向前突进。",
+  "description.jei.afe.life_rune": "铭刻：命中时概率回复 2 点生命（每点强度 20%）。",
+  "description.jei.afe.lunar_rune": "铭刻：使目标飘浮。效果等级等于铭刻等级，时长为 30 游戏刻 × 等级。",
+  "description.jei.afe.poison_rune": "铭刻：使目标中毒。效果等级等于铭刻等级，时长为 30 游戏刻 × 等级。",
+  "description.jei.afe.power_rune": "铭刻：主手时提供 +2 × 铭刻等级 攻击力。",
+  "description.jei.afe.storm_rune": "铭刻：主手时提供 +0.05 × 铭刻等级 攻速。",
+  "description.jei.afe.strike_rune": "铭刻：使目标虚弱。效果等级等于铭刻等级，时长为 30 游戏刻 × 等级。",
+  "description.jei.afe.water_rune": "铭刻：使目标缓慢。效果等级等于铭刻等级，时长为 30 游戏刻 × 等级。",
+  "description.jei.afe.wind_rune": "铭刻：命中击退目标。强度 1 约等于击退 II。",
+  "description.jei.afe.wither_rune": "铭刻：使目标凋零。效果等级等于铭刻等级，时长为 30 游戏刻 × 等级。"
 }
