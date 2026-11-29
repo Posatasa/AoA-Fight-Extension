@@ -36,12 +36,13 @@ public final class RuneEffects {
             if (rune.isEmpty()) {
                 continue;
             }
+            int level = i + 1;
             float s = strength(i);
-            onHitEffect(rune, s, target, player);
+            onHitEffect(rune, level, s, target, player);
         }
     }
 
-    private static void onHitEffect(String rune, float s, LivingEntity target, PlayerEntity player) {
+    private static void onHitEffect(String rune, int level, float s, LivingEntity target, PlayerEntity player) {
         switch (rune) {
             case "aoa3:fire_rune":
                 target.setRemainingFireTicks((int) (20 * 1.5F * s));
@@ -52,22 +53,22 @@ public final class RuneEffects {
                 }
                 break;
             case "aoa3:lunar_rune":
-                target.addEffect(new EffectInstance(Effects.LEVITATION, (int) (30 * s), amp(s)));
+                target.addEffect(new EffectInstance(Effects.LEVITATION, 30 * level, level - 1));
                 break;
             case "aoa3:poison_rune":
-                target.addEffect(new EffectInstance(Effects.POISON, (int) (30 * s), amp(s)));
+                target.addEffect(new EffectInstance(Effects.POISON, 30 * level, level - 1));
                 break;
             case "aoa3:water_rune":
-                target.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, (int) (30 * s), amp(s)));
+                target.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 30 * level, level - 1));
                 break;
             case "aoa3:wither_rune":
-                target.addEffect(new EffectInstance(Effects.WITHER, (int) (30 * s), amp(s)));
+                target.addEffect(new EffectInstance(Effects.WITHER, 30 * level, level - 1));
                 break;
             case "aoa3:strike_rune":
-                target.addEffect(new EffectInstance(Effects.WEAKNESS, (int) (30 * s), amp(s)));
+                target.addEffect(new EffectInstance(Effects.WEAKNESS, 30 * level, level - 1));
                 break;
             case "aoa3:wind_rune":
-                knockback(target, player, 0.4F * s);
+                knockback(target, player, 1.0F * s);
                 break;
             case "aoa3:kinetic_rune":
                 lunge(player);

@@ -46,7 +46,7 @@ public final class RuneCombatHandler {
             float s = RuneEffects.strength(i);
             if ("aoa3:compass_rune".equals(rune)) {
                 if (RuneEffects.isSameTarget(player, target)) {
-                    damage *= 1.0F + 0.1F * s;
+                    damage *= 0.6F + 0.5F * s;
                 }
             } else if ("aoa3:energy_rune".equals(rune)) {
                 if (consumeEnergy(player, (int) (15 * s))) {
