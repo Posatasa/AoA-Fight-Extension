@@ -6,7 +6,8 @@
   "refmap": "afe.refmap.json",
   "priority": 1000,
   "mixins": [
-    "MixinBaseSword"
+    "MixinBaseSword",
+    "MixinPlayerAttack"
   ],
   "injectors": {
     "defaultRequire": 0

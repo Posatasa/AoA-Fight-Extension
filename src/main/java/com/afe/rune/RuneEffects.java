@@ -105,6 +105,11 @@ public final class RuneEffects {
         return last != null && last.equals(target.getUUID());
     }
 
+    /** Whether the given rune is inscribed anywhere on the stack. */
+    public static boolean hasRune(net.minecraft.item.ItemStack stack, String rune) {
+        return RuneInscription.getRunes(stack).contains(rune);
+    }
+
     /** Records the last target for the compass rune. */
     public static void recordTarget(PlayerEntity player, LivingEntity target) {
         LAST_TARGET.put(player.getUUID(), target.getUUID());
