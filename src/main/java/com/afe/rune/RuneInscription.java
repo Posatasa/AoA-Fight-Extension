@@ -58,7 +58,8 @@ public final class RuneInscription {
         if (tag == null || !tag.contains(KEY, 9)) {
             return null;
         }
-        return tag.getList(KEY, 9);
+        // The element type is 8 (StringNBT); passing 9 here makes getList reject the list.
+        return tag.getList(KEY, 8);
     }
 
     /** Extension point called from the sword mixin on every successful melee hit. */
