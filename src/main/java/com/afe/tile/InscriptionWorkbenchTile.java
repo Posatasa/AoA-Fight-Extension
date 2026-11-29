@@ -34,7 +34,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * already carries the inscriptions).
  */
 public class InscriptionWorkbenchTile extends TileEntity implements INamedContainerProvider {
-    private static final ITag<Item> RUNE_TAG = ItemTags.bind("aoa3:rune");
+    private static final ITag<Item> RUNE_TAG = ItemTags.bind("aoa3:runes");
     public static final int SWORD_SLOT = 0;
     public static final int RUNE_SLOTS = 5;
     private static final int SIZE = 1 + RUNE_SLOTS;
