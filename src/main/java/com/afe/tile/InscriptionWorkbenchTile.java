@@ -132,16 +132,18 @@ public class InscriptionWorkbenchTile extends TileEntity implements INamedContai
         return item == null ? ItemStack.EMPTY : new ItemStack(item);
     }
 
+    /**
+     * Only the sword drops. The five rune slots are a mirror of the sword's own inscription NBT, so
+     * dropping them as well would duplicate the runes.
+     */
     public void dropContents() {
         if (this.level != null && !this.level.isClientSide) {
-            for (int i = 0; i < SIZE; i++) {
-                ItemStack stack = handler.getStackInSlot(i);
-                if (!stack.isEmpty()) {
-                    this.level.addFreshEntity(new ItemEntity(this.level,
-                            this.worldPosition.getX() + 0.5D,
-                            this.worldPosition.getY() + 0.5D,
-                            this.worldPosition.getZ() + 0.5D, stack));
-                }
+            ItemStack sword = handler.getStackInSlot(SWORD_SLOT);
+            if (!sword.isEmpty()) {
+                this.level.addFreshEntity(new ItemEntity(this.level,
+                        this.worldPosition.getX() + 0.5D,
+                        this.worldPosition.getY() + 0.5D,
+                        this.worldPosition.getZ() + 0.5D, sword));
             }
         }
     }
