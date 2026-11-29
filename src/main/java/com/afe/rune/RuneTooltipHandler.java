@@ -4,8 +4,10 @@ import com.afe.Afe;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.text.Color;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -14,8 +16,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Shows the rune inscription slots on every inscribable AoA3 sword. This is the verification path
- * until the inscription workbench exists.
+ * Shows the rune inscription slots on every inscribable AoA3 sword. Each inscribed rune is coloured
+ * with its own rune theme colour. This is the verification path until the inscription workbench
+ * particles exist.
  */
 @Mod.EventBusSubscriber(modid = Afe.MOD_ID)
 public final class RuneTooltipHandler {
@@ -39,9 +42,12 @@ public final class RuneTooltipHandler {
                         .append(new TranslationTextComponent("gui.afe.rune_empty"))
                         .withStyle(TextFormatting.DARK_GRAY));
             } else {
+                ITextComponent name = runeName(runeId);
+                ITextComponent colored = new StringTextComponent(name.getString())
+                        .withStyle(Style.EMPTY.withColor(Color.fromRgb(RuneColors.color(runeId))));
                 event.getToolTip().add(new StringTextComponent("  - ")
-                        .append(runeName(runeId))
-                        .withStyle(TextFormatting.LIGHT_PURPLE));
+                        .withStyle(TextFormatting.DARK_GRAY)
+                        .append(colored));
             }
         }
     }
