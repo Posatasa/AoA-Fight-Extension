@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "afe:block/inscription_workbench" }
+  }
+}

@@ -4,6 +4,7 @@ import com.afe.Afe;
 import com.afe.ModContainers;
 import com.afe.client.screen.ArmorTransTableScreen;
 import com.afe.client.screen.CelestialAltarScreen;
+import com.afe.client.screen.InscriptionWorkbenchScreen;
 import net.minecraft.client.gui.ScreenManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -20,6 +21,7 @@ public final class ClientEvents {
         event.enqueueWork(() -> {
             ScreenManager.register(ModContainers.ARMOR_TRANS_TABLE.get(), ArmorTransTableScreen::new);
             ScreenManager.register(ModContainers.CELESTIAL_ALTAR.get(), CelestialAltarScreen::new);
+            ScreenManager.register(ModContainers.INSCRIPTION_WORKBENCH.get(), InscriptionWorkbenchScreen::new);
         });
     }
 }

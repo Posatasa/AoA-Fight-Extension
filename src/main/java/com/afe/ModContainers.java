@@ -2,6 +2,7 @@ package com.afe;
 
 import com.afe.container.ArmorTransTableContainer;
 import com.afe.container.CelestialAltarContainer;
+import com.afe.container.InscriptionWorkbenchContainer;
 import net.minecraft.inventory.container.ContainerType;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
@@ -18,6 +19,10 @@ public final class ModContainers {
     public static final RegistryObject<ContainerType<CelestialAltarContainer>> CELESTIAL_ALTAR =
             CONTAINERS.register("celestial_altar",
                     () -> new ContainerType<>(CelestialAltarContainer::new));
+
+    public static final RegistryObject<ContainerType<InscriptionWorkbenchContainer>> INSCRIPTION_WORKBENCH =
+            CONTAINERS.register("inscription_workbench",
+                    () -> new ContainerType<>(InscriptionWorkbenchContainer::new));
 
     private ModContainers() {
     }

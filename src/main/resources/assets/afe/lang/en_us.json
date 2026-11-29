@@ -3,6 +3,8 @@
   "gui.afe.armor_trans_table": "Armor Trans Table",
   "block.afe.celestial_altar": "Celestial Altar",
   "gui.afe.celestial_altar": "Celestial Altar",
+  "block.afe.inscription_workbench": "Inscription Workbench",
+  "gui.afe.inscription_workbench": "Inscription Workbench",
   "itemGroup.afe": "AoA Fight Extension",
   "item.afe.starmark_ingot": "Starmark Ingot",
   "item.afe.sunblaze_ingot": "Sunblaze Ingot",

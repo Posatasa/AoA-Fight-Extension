@@ -2,6 +2,7 @@ package com.afe;
 
 import com.afe.block.ArmorTransTableBlock;
 import com.afe.block.CelestialAltarBlock;
+import com.afe.block.InscriptionWorkbenchBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -28,6 +29,12 @@ public final class ModBlocks {
     // (no requiresCorrectToolForDrops), and it is not added to the flammable registry.
     public static final RegistryObject<Block> CELESTIAL_ALTAR = BLOCKS.register("celestial_altar",
             () -> new CelestialAltarBlock(Block.Properties.of(Material.WOOD)
+                    .harvestTool(ToolType.AXE)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)));
+
+    public static final RegistryObject<Block> INSCRIPTION_WORKBENCH = BLOCKS.register("inscription_workbench",
+            () -> new InscriptionWorkbenchBlock(Block.Properties.of(Material.WOOD)
                     .harvestTool(ToolType.AXE)
                     .strength(2.5F)
                     .sound(SoundType.WOOD)));

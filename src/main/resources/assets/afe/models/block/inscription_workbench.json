@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "afe:block/inscription_workbench_side",
+    "down": "afe:block/inscription_workbench_bottom",
+    "up": "afe:block/inscription_workbench_top",
+    "north": "afe:block/inscription_workbench_side",
+    "south": "afe:block/inscription_workbench_side",
+    "west": "afe:block/inscription_workbench_side",
+    "east": "afe:block/inscription_workbench_side"
+  }
+}
