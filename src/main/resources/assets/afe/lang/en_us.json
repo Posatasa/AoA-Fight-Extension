@@ -52,5 +52,17 @@
   "itemGroup.afe.blocks": "AoA Fight Extension: Blocks",
   "itemGroup.afe.materials": "AoA Fight Extension: Materials",
   "itemGroup.afe.armor": "AoA Fight Extension: Armor",
-  "itemGroup.afe.tools": "AoA Fight Extension: Tools"
+  "itemGroup.afe.tools": "AoA Fight Extension: Tools",
+  "item.afe.wooden_spear": "Wooden Spear",
+  "item.afe.stone_spear": "Stone Spear",
+  "item.afe.iron_spear": "Iron Spear",
+  "item.afe.golden_spear": "Golden Spear",
+  "item.afe.diamond_spear": "Diamond Spear",
+  "item.afe.netherite_spear": "Netherite Spear",
+  "item.afe.limonite_spear": "Limonite Spear",
+  "item.afe.rosite_spear": "Rosite Spear",
+  "item.afe.amethyst_spear": "Amethyst Spear",
+  "item.afe.jade_spear": "Jade Spear",
+  "item.afe.sapphire_spear": "Sapphire Spear",
+  "enchantment.minecraft.lunge": "Lunge"
 }

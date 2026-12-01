@@ -1,0 +1,14 @@
+{
+  "parent": "afe:item/generated",
+  "textures": {
+    "layer0": "afe:item/netherite_spear"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "spears:in_gui": 1
+      },
+      "model": "afe:item/netherite_spear_in_hand"
+    }
+  ]
+}

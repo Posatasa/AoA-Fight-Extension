@@ -9,6 +9,10 @@
     "MixinBaseSword",
     "MixinPlayerAttack"
   ],
+  "client": [
+    "client.MixBipedSpearPose",
+    "client.MixFirstPersonSpearPose"
+  ],
   "injectors": {
     "defaultRequire": 0
   }

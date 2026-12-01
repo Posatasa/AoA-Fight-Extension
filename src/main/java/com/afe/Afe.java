@@ -1,5 +1,10 @@
 package com.afe;
 
+import com.afe.spear.PacketHandler;
+import com.afe.spear.ModSpears;
+import com.afe.spear.ModSpearsEnchants;
+import com.afe.spear.ModSpearsSounds;
+import com.afe.spear.Spears;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -12,5 +17,12 @@ public final class Afe {
         ModItems.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModTileEntities.TILES.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModContainers.CONTAINERS.register(FMLJavaModLoadingContext.get().getModEventBus());
+
+        ModSpears.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
+        ModSpearsEnchants.ENCHANTMENTS.register(FMLJavaModLoadingContext.get().getModEventBus());
+        ModSpearsSounds.SOUNDS.register(FMLJavaModLoadingContext.get().getModEventBus());
+
+        Spears.init();
+        PacketHandler.register();
     }
 }

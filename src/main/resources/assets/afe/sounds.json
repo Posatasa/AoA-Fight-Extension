@@ -1,0 +1,52 @@
+{
+  "item.spear.attack": {
+    "subtitle": "subtitles.item.spear.attack",
+    "sounds": [
+      "afe:spear_attack1",
+      "afe:spear_attack2",
+      "afe:spear_attack3"
+    ]
+  },
+  "item.spear.hit": {
+    "subtitle": "subtitles.item.spear.hit",
+    "sounds": [
+      "afe:spear_hit1",
+      "afe:spear_hit2",
+      "afe:spear_hit3"
+    ]
+  },
+  "item.spear.use": {
+    "subtitle": "subtitles.item.spear.use",
+    "sounds": [
+      "afe:spear_use"
+    ]
+  },
+  "item.spear_wood.attack": {
+    "subtitle": "subtitles.item.spear_wood.attack",
+    "sounds": [
+      "afe:spear_wood_attack1",
+      "afe:spear_wood_attack2",
+      "afe:spear_wood_attack3"
+    ]
+  },
+  "item.spear_wood.hit": {
+    "subtitle": "subtitles.item.spear_wood.hit",
+    "sounds": [
+      "afe:spear_wood_hit1",
+      "afe:spear_wood_hit2",
+      "afe:spear_wood_hit3"
+    ]
+  },
+  "item.spear_wood.use": {
+    "subtitle": "subtitles.item.spear_wood.use",
+    "sounds": [
+      "afe:spear_wood_use"
+    ]
+  },
+  "item.spear.lunge": {
+    "subtitle": "subtitles.item.spear.lunge",
+    "sounds": [
+      "afe:spear_use"
+    ]
+  }
+}

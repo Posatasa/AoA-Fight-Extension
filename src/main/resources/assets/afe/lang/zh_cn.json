@@ -52,5 +52,17 @@
   "itemGroup.afe.blocks": "虚无世界战斗扩展：功能方块",
   "itemGroup.afe.materials": "虚无世界战斗扩展：材料",
   "itemGroup.afe.armor": "虚无世界战斗扩展：盔甲",
-  "itemGroup.afe.tools": "虚无世界战斗扩展：工具"
+  "itemGroup.afe.tools": "虚无世界战斗扩展：工具",
+  "item.afe.wooden_spear": "木矛",
+  "item.afe.stone_spear": "石矛",
+  "item.afe.iron_spear": "铁矛",
+  "item.afe.golden_spear": "金矛",
+  "item.afe.diamond_spear": "钻石矛",
+  "item.afe.netherite_spear": "下界合金矛",
+  "item.afe.limonite_spear": "褐铁矛",
+  "item.afe.rosite_spear": "玫石矛",
+  "item.afe.amethyst_spear": "紫晶矛",
+  "item.afe.jade_spear": "翡翠矛",
+  "item.afe.sapphire_spear": "蓝宝石矛",
+  "enchantment.minecraft.lunge": "突进"
 }

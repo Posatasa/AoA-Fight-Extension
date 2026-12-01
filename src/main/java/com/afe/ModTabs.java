@@ -67,12 +67,15 @@ public final class ModTabs {
     public static final ItemGroup TOOLS = new ItemGroup("afe.tools") {
         @Override
         public ItemStack makeIcon() {
-            return new ItemStack(ModItems.ARMOR_TRANS_TABLE.get());
+            return new ItemStack(com.afe.spear.ModSpears.DIAMOND_SPEAR.get());
         }
 
         @Override
         public void fillItemList(NonNullList<ItemStack> items) {
-            // the spear textures are kept for a future port; the tab exists now so it stays stable
+            for (net.minecraftforge.fml.RegistryObject<net.minecraft.item.Item> spear
+                    : com.afe.spear.ModSpears.ITEMS.getEntries()) {
+                items.add(new ItemStack(spear.get()));
+            }
         }
     };
 
