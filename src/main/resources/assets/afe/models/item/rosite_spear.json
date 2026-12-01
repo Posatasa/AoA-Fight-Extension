@@ -1,0 +1,14 @@
+{
+  "parent": "afe:item/generated",
+  "textures": {
+    "layer0": "afe:item/rosite_spear"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "spears:in_gui": 1
+      },
+      "model": "afe:item/rosite_spear_in_hand"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "afe:item/spear_in_hand",
+  "textures": {
+    "layer0": "afe:item/rosite_spear_in_hand"
+  }
+}
