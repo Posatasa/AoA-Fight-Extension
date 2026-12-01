@@ -1,6 +1,6 @@
 {
   "gui_light": "front",
-  "parent": "afe:item/generated",
+  "parent": "minecraft:item/generated",
   "display": {
     "firstperson_righthand": {
       "rotation": [
