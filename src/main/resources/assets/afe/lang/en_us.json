@@ -5,7 +5,6 @@
   "gui.afe.celestial_altar": "Celestial Altar",
   "block.afe.inscription_workbench": "Inscription Workbench",
   "gui.afe.inscription_workbench": "Inscription Workbench",
-  "itemGroup.afe": "AoA Fight Extension",
   "item.afe.starmark_ingot": "Starmark Ingot",
   "item.afe.sunblaze_ingot": "Sunblaze Ingot",
   "item.afe.moonbloom_ingot": "Moonbloom Ingot",
@@ -49,5 +48,9 @@
   "item.afe.sapphire_helmet": "Sapphire Helmet",
   "item.afe.sapphire_chestplate": "Sapphire Chestplate",
   "item.afe.sapphire_leggings": "Sapphire Leggings",
-  "item.afe.sapphire_boots": "Sapphire Boots"
+  "item.afe.sapphire_boots": "Sapphire Boots",
+  "itemGroup.afe.blocks": "AoA Fight Extension: Blocks",
+  "itemGroup.afe.materials": "AoA Fight Extension: Materials",
+  "itemGroup.afe.armor": "AoA Fight Extension: Armor",
+  "itemGroup.afe.tools": "AoA Fight Extension: Tools"
 }

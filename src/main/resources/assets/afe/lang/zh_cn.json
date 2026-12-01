@@ -5,7 +5,6 @@
   "gui.afe.celestial_altar": "天象祭坛",
   "block.afe.inscription_workbench": "铭刻工作台",
   "gui.afe.inscription_workbench": "铭刻工作台",
-  "itemGroup.afe": "虚无世界战斗扩展",
   "item.afe.starmark_ingot": "星痕锭",
   "item.afe.sunblaze_ingot": "日耀锭",
   "item.afe.moonbloom_ingot": "月华锭",
@@ -49,5 +48,9 @@
   "item.afe.sapphire_helmet": "蓝宝石头盔",
   "item.afe.sapphire_chestplate": "蓝宝石胸甲",
   "item.afe.sapphire_leggings": "蓝宝石护腿",
-  "item.afe.sapphire_boots": "蓝宝石靴子"
+  "item.afe.sapphire_boots": "蓝宝石靴子",
+  "itemGroup.afe.blocks": "虚无世界战斗扩展：功能方块",
+  "itemGroup.afe.materials": "虚无世界战斗扩展：材料",
+  "itemGroup.afe.armor": "虚无世界战斗扩展：盔甲",
+  "itemGroup.afe.tools": "虚无世界战斗扩展：工具"
 }
