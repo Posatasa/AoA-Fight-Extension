@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "aoa3:amethyst"
+    }
+  },
+  "result": {
+    "item": "afe:amethyst_chestplate"
+  }
+}
