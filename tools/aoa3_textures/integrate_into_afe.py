@@ -57,6 +57,10 @@ def rewrite_model(src_path, dst_path):
     text = json.dumps(data)
     text = text.replace('"aoa3:', '"afe:')
     text = text.replace('"spears:in_gui"', '"afe:in_gui"')
+    # 交付件的 in-hand 模型继承 minecraft:item/spear_in_hand（参考 mod 把这个父模型放在
+    # minecraft 命名空间）。afe 把它放在 afe:item/spear_in_hand，漏掉这一步整把手持模型
+    # 都会解析失败，游戏里显示成紫黑缺失模型。
+    text = text.replace('"minecraft:item/spear_in_hand"', '"afe:item/spear_in_hand"')
     with open(dst_path, "w", encoding="utf-8") as f:
         f.write(json.dumps(json.loads(text), indent=2, ensure_ascii=False))
         f.write("\n")

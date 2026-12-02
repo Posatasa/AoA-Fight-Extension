@@ -1,7 +1,7 @@
 # 交接文档 — AoA Fight Extension（虚无世界战斗扩展）
 
 > 给下一位接手的 AI / 开发者。这份文档假设你**完全没有**此前的对话记忆。
-> 最后更新：2026-12-02，版本 1.0.4（1.0.4 修复了 README 编码、装备铁砧修复、祭坛产出时机）。
+> 最后更新：2026-12-02，版本 1.0.4（1.0.4 修复了 README 编码、装备铁砧修复、祭坛产出时机、手持矛模型引用）。
 
 ---
 
@@ -291,6 +291,14 @@ python integrate_into_afe.py    ← 最后同步进模组
 `IArmorMaterial#getRepairIngredient` 与 `IItemTier#getRepairIngredient` 返回 `Ingredient.EMPTY` 会**静默**关闭铁砧的材料修复——`ArmorItem#isValidRepairItem` 和 `TieredItem#isValidRepairItem` 都直接委托给材质/等级，编译期没有任何提示（1.0.4 已修）。
 
 解析必须**懒加载**：盔甲材质与矛的 tier 都在模组构造函数 / 物品注册事件里创建，此时物品注册表里还没有其他模组的物品，急着 `ForgeRegistries.ITEMS.getValue` 只会拿到 `null` 并把空表缓存下来。
+
+### 7.7 手持矛变成紫黑方块
+
+`<材质>_spear_in_hand.json` 的 `parent` 必须是 **`afe:item/spear_in_hand`**。纹理流水线的交付件写的是 `minecraft:item/spear_in_hand`（参考 mod 把这个父模型放在 minecraft 命名空间），而 `integrate_into_afe.py` 早期只重写了 `aoa3:` 前缀，于是 5 把 AoA 矛（褐铁/玫石/紫晶/翡翠/蓝宝石）的手持模型整体解析失败 → 拿在手里显示紫黑缺失模型，物品栏图标却正常（图标走的是 `<材质>_spear` 模型）。
+
+已修：脚本补了 `"minecraft:item/spear_in_hand"` → `"afe:item/spear_in_hand"` 的重写，5 个 JSON 也手工改正。**用纹理流水线重新生成资源后必须复核这 5 个文件。**
+
+同类坑：写 JSON 时不能带 UTF-8 BOM，Gson 不跳过 BOM，带 BOM 的模型同样会失效（本次 PowerShell `Set-Content -Encoding UTF8` 就写进了 BOM，已用 UTF-8 无 BOM 重写）。
 
 ---
 
