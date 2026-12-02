@@ -72,14 +72,27 @@ public final class ModTabs {
 
         @Override
         public void fillItemList(NonNullList<ItemStack> items) {
-            for (net.minecraftforge.fml.RegistryObject<net.minecraft.item.Item> spear
-                    : com.afe.spear.ModSpears.ITEMS.getEntries()) {
-                items.add(new ItemStack(spear.get()));
-            }
-            for (net.minecraftforge.fml.RegistryObject<net.minecraft.item.Item> hoe
-                    : com.afe.tool.ModHoes.ITEMS.getEntries()) {
-                items.add(new ItemStack(hoe.get()));
-            }
+            // Strict material ordering: limonite -> rosite -> amethyst -> jade -> sapphire.
+            // Within each material the order is tool-first then weapon, matching the vanilla
+            // creative tab convention: pickaxe, axe, shovel, sword, hoe, spear.
+            addIfPresent(items, com.afe.tool.ModHoes.LIMONITE_HOE);
+            addIfPresent(items, com.afe.spear.ModSpears.LIMONITE_SPEAR);
+            addIfPresent(items, com.afe.tool.ModHoes.ROSITE_HOE);
+            addIfPresent(items, com.afe.spear.ModSpears.ROSITE_SPEAR);
+            addIfPresent(items, com.afe.tool.ModHoes.AMETHYST_HOE);
+            addIfPresent(items, com.afe.spear.ModSpears.AMETHYST_SPEAR);
+            addIfPresent(items, com.afe.tool.ModHoes.JADE_HOE);
+            addIfPresent(items, com.afe.spear.ModSpears.JADE_SPEAR);
+            addIfPresent(items, com.afe.tool.ModHoes.SAPPHIRE_HOE);
+            addIfPresent(items, com.afe.spear.ModSpears.SAPPHIRE_SPEAR);
+            // Vanilla-material spears have no AoA material to sort under; keep them last in
+            // the conventional tool upgrade order.
+            addIfPresent(items, com.afe.spear.ModSpears.WOODEN_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.STONE_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.IRON_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.GOLDEN_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.DIAMOND_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.NETHERITE_SPEAR);
         }
     };
 
@@ -93,5 +106,12 @@ public final class ModTabs {
         items.add(new ItemStack(chest.get()));
         items.add(new ItemStack(legs.get()));
         items.add(new ItemStack(boots.get()));
+    }
+
+    /** Adds the entry if its registry object is populated, keeping the fill list order stable. */
+    private static void addIfPresent(NonNullList<ItemStack> items, RegistryObject<Item> entry) {
+        if (entry != null && entry.isPresent()) {
+            items.add(new ItemStack(entry.get()));
+        }
     }
 }
