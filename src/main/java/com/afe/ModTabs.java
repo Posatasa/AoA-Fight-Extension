@@ -76,6 +76,10 @@ public final class ModTabs {
                     : com.afe.spear.ModSpears.ITEMS.getEntries()) {
                 items.add(new ItemStack(spear.get()));
             }
+            for (net.minecraftforge.fml.RegistryObject<net.minecraft.item.Item> hoe
+                    : com.afe.tool.ModHoes.ITEMS.getEntries()) {
+                items.add(new ItemStack(hoe.get()));
+            }
         }
     };
 

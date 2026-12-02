@@ -18,6 +18,7 @@ public final class Afe {
         ModTileEntities.TILES.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModContainers.CONTAINERS.register(FMLJavaModLoadingContext.get().getModEventBus());
 
+        com.afe.tool.ModHoes.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModSpears.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModSpearsEnchants.ENCHANTMENTS.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModSpearsSounds.SOUNDS.register(FMLJavaModLoadingContext.get().getModEventBus());

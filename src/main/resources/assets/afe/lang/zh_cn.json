@@ -73,5 +73,10 @@
   "subtitles.item.spear.lunge": "矛：突进",
   "subtitles.item.spear_wood.attack": "矛：戳刺",
   "subtitles.item.spear_wood.hit": "矛：击中",
-  "subtitles.item.spear_wood.use": "持矛冲锋"
+  "subtitles.item.spear_wood.use": "持矛冲锋",
+  "item.afe.limonite_hoe": "褐铁锄",
+  "item.afe.rosite_hoe": "玫石锄",
+  "item.afe.amethyst_hoe": "紫晶锄",
+  "item.afe.jade_hoe": "翡翠锄",
+  "item.afe.sapphire_hoe": "蓝宝石锄"
 }
