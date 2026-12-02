@@ -1,0 +1,482 @@
+{
+  "limonite": {
+    "anchor": "v116_limonite_ingot.png",
+    "kind": "ingot",
+    "items": {
+      "helmet": {
+        "template": "v116_diamond_helmet.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#ffd06d"
+        ],
+        "mask_pixels": 78
+      },
+      "chestplate": {
+        "template": "v116_diamond_chestplate.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#ffd06d"
+        ],
+        "mask_pixels": 138
+      },
+      "leggings": {
+        "template": "v116_diamond_leggings.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#ffd06d"
+        ],
+        "mask_pixels": 104
+      },
+      "boots": {
+        "template": "v116_diamond_boots.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#ffd06d"
+        ],
+        "mask_pixels": 88
+      },
+      "layer_1": {
+        "template": "v116_diamond_layer_1.png",
+        "levels": 7,
+        "template_colors": 10,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#ffd06d"
+        ],
+        "mask_pixels": 632
+      },
+      "layer_2": {
+        "template": "v116_diamond_layer_2.png",
+        "levels": 7,
+        "template_colors": 8,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#ffd06d"
+        ],
+        "mask_pixels": 280
+      }
+    }
+  },
+  "jade": {
+    "anchor": "v116_jade.png",
+    "kind": "gem",
+    "items": {
+      "helmet": {
+        "template": "v116_diamond_helmet.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#90d653"
+        ],
+        "mask_pixels": 78
+      },
+      "chestplate": {
+        "template": "v116_diamond_chestplate.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#90d653"
+        ],
+        "mask_pixels": 138
+      },
+      "leggings": {
+        "template": "v116_diamond_leggings.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#90d653"
+        ],
+        "mask_pixels": 104
+      },
+      "boots": {
+        "template": "v116_diamond_boots.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#90d653"
+        ],
+        "mask_pixels": 88
+      },
+      "layer_1": {
+        "template": "v116_diamond_layer_1.png",
+        "levels": 7,
+        "template_colors": 10,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#90d653"
+        ],
+        "mask_pixels": 632
+      },
+      "layer_2": {
+        "template": "v116_diamond_layer_2.png",
+        "levels": 7,
+        "template_colors": 8,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#90d653"
+        ],
+        "mask_pixels": 280
+      }
+    }
+  },
+  "sapphire": {
+    "anchor": "v116_sapphire.png",
+    "kind": "gem",
+    "items": {
+      "helmet": {
+        "template": "v116_diamond_helmet.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#130c60",
+          "#1c1083",
+          "#251797",
+          "#2a1b9e",
+          "#331dd0",
+          "#4229f2",
+          "#9289f8"
+        ],
+        "mask_pixels": 78
+      },
+      "chestplate": {
+        "template": "v116_diamond_chestplate.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#130c60",
+          "#1c1083",
+          "#251797",
+          "#2a1b9e",
+          "#331dd0",
+          "#4229f2",
+          "#9289f8"
+        ],
+        "mask_pixels": 138
+      },
+      "leggings": {
+        "template": "v116_diamond_leggings.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#130c60",
+          "#1c1083",
+          "#251797",
+          "#2a1b9e",
+          "#331dd0",
+          "#4229f2",
+          "#9289f8"
+        ],
+        "mask_pixels": 104
+      },
+      "boots": {
+        "template": "v116_diamond_boots.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#130c60",
+          "#1c1083",
+          "#251797",
+          "#2a1b9e",
+          "#331dd0",
+          "#4229f2",
+          "#9289f8"
+        ],
+        "mask_pixels": 88
+      },
+      "layer_1": {
+        "template": "v116_diamond_layer_1.png",
+        "levels": 7,
+        "template_colors": 10,
+        "ramp": [
+          "#130c60",
+          "#1c1083",
+          "#251797",
+          "#2a1b9e",
+          "#331dd0",
+          "#4229f2",
+          "#9289f8"
+        ],
+        "mask_pixels": 632
+      },
+      "layer_2": {
+        "template": "v116_diamond_layer_2.png",
+        "levels": 7,
+        "template_colors": 8,
+        "ramp": [
+          "#130c60",
+          "#1c1083",
+          "#251797",
+          "#2a1b9e",
+          "#331dd0",
+          "#4229f2",
+          "#9289f8"
+        ],
+        "mask_pixels": 280
+      }
+    }
+  },
+  "amethyst": {
+    "anchor": "v116_amethyst.png",
+    "kind": "gem",
+    "items": {
+      "helmet": {
+        "template": "v116_diamond_helmet.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#42005d",
+          "#4f0068",
+          "#5d007a",
+          "#6a008a",
+          "#750096",
+          "#9200c8",
+          "#d756ff"
+        ],
+        "mask_pixels": 78
+      },
+      "chestplate": {
+        "template": "v116_diamond_chestplate.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#42005d",
+          "#4f0068",
+          "#5d007a",
+          "#6a008a",
+          "#750096",
+          "#9200c8",
+          "#d756ff"
+        ],
+        "mask_pixels": 138
+      },
+      "leggings": {
+        "template": "v116_diamond_leggings.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#42005d",
+          "#4f0068",
+          "#5d007a",
+          "#6a008a",
+          "#750096",
+          "#9200c8",
+          "#d756ff"
+        ],
+        "mask_pixels": 104
+      },
+      "boots": {
+        "template": "v116_diamond_boots.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#42005d",
+          "#4f0068",
+          "#5d007a",
+          "#6a008a",
+          "#750096",
+          "#9200c8",
+          "#d756ff"
+        ],
+        "mask_pixels": 88
+      },
+      "layer_1": {
+        "template": "v116_diamond_layer_1.png",
+        "levels": 7,
+        "template_colors": 10,
+        "ramp": [
+          "#42005d",
+          "#4f0068",
+          "#5d007a",
+          "#6a008a",
+          "#750096",
+          "#9200c8",
+          "#d756ff"
+        ],
+        "mask_pixels": 632
+      },
+      "layer_2": {
+        "template": "v116_diamond_layer_2.png",
+        "levels": 7,
+        "template_colors": 8,
+        "ramp": [
+          "#42005d",
+          "#4f0068",
+          "#5d007a",
+          "#6a008a",
+          "#750096",
+          "#9200c8",
+          "#d756ff"
+        ],
+        "mask_pixels": 280
+      }
+    }
+  },
+  "rosite": {
+    "anchor": "v116_rosite_ingot.png",
+    "kind": "ingot",
+    "items": {
+      "helmet": {
+        "template": "v116_diamond_helmet.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffa872"
+        ],
+        "mask_pixels": 78
+      },
+      "chestplate": {
+        "template": "v116_diamond_chestplate.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffa872"
+        ],
+        "mask_pixels": 138
+      },
+      "leggings": {
+        "template": "v116_diamond_leggings.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffa872"
+        ],
+        "mask_pixels": 104
+      },
+      "boots": {
+        "template": "v116_diamond_boots.png",
+        "levels": 7,
+        "template_colors": 7,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffa872"
+        ],
+        "mask_pixels": 88
+      },
+      "layer_1": {
+        "template": "v116_diamond_layer_1.png",
+        "levels": 7,
+        "template_colors": 10,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffa872"
+        ],
+        "mask_pixels": 632
+      },
+      "layer_2": {
+        "template": "v116_diamond_layer_2.png",
+        "levels": 7,
+        "template_colors": 8,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffa872"
+        ],
+        "mask_pixels": 280
+      }
+    }
+  }
+}

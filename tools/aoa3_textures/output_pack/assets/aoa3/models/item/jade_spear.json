@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aoa3:item/jade_spear"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "spears:in_gui": 1
+      },
+      "model": "aoa3:item/jade_spear_in_hand"
+    }
+  ]
+}

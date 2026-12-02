@@ -1,0 +1,326 @@
+{
+  "limonite": {
+    "kind": "ingot",
+    "anchor": "v116_limonite_ingot.png",
+    "by_tool": {
+      "hoe": {
+        "levels": 9,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#fff8b2"
+        ],
+        "template": "v121_jade_hoe.png",
+        "mask_pixels": 20
+      },
+      "spear": {
+        "levels": 7,
+        "ramp": [
+          "#561a2e",
+          "#7a2735",
+          "#a53f38",
+          "#c45a36",
+          "#ef914a",
+          "#ef914a",
+          "#ffd06d"
+        ],
+        "template": "spear_stone_spear.png",
+        "mask_pixels": 47
+      }
+    }
+  },
+  "jade": {
+    "kind": "gem",
+    "anchor": "v116_jade.png",
+    "by_tool": {
+      "hoe": {
+        "levels": 9,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#62aa47",
+          "#90d653"
+        ],
+        "template": "v121_jade_hoe.png",
+        "mask_pixels": 20
+      },
+      "spear": {
+        "levels": 7,
+        "ramp": [
+          "#162123",
+          "#223c3d",
+          "#275145",
+          "#337049",
+          "#3e9148",
+          "#62aa47",
+          "#90d653"
+        ],
+        "template": "spear_stone_spear.png",
+        "mask_pixels": 47
+      }
+    }
+  },
+  "sapphire": {
+    "kind": "gem",
+    "anchor": "v116_sapphire.png",
+    "by_tool": {
+      "pickaxe": {
+        "levels": 9,
+        "ramp": [
+          "#140969",
+          "#1c0f7a",
+          "#21148d",
+          "#26189a",
+          "#270fe4",
+          "#311ec0",
+          "#3922f2",
+          "#513eee",
+          "#9f95f8"
+        ],
+        "template": "v116_jade_pickaxe.png",
+        "mask_pixels": 37
+      },
+      "shovel": {
+        "levels": 9,
+        "ramp": [
+          "#140969",
+          "#1c0f7a",
+          "#21148d",
+          "#26189a",
+          "#270fe4",
+          "#311ec0",
+          "#3922f2",
+          "#513eee",
+          "#9f95f8"
+        ],
+        "template": "v116_jade_shovel.png",
+        "mask_pixels": 28
+      },
+      "axe": {
+        "levels": 9,
+        "ramp": [
+          "#140969",
+          "#1c0f7a",
+          "#21148d",
+          "#26189a",
+          "#270fe4",
+          "#311ec0",
+          "#3922f2",
+          "#513eee",
+          "#9f95f8"
+        ],
+        "template": "v116_jade_axe.png",
+        "mask_pixels": 33
+      },
+      "hoe": {
+        "levels": 9,
+        "ramp": [
+          "#140969",
+          "#1c0f7a",
+          "#21148d",
+          "#26189a",
+          "#270fe4",
+          "#311ec0",
+          "#3922f2",
+          "#513eee",
+          "#9f95f8"
+        ],
+        "template": "v121_jade_hoe.png",
+        "mask_pixels": 20
+      },
+      "spear": {
+        "levels": 7,
+        "ramp": [
+          "#130c60",
+          "#1c1083",
+          "#251797",
+          "#2a1b9e",
+          "#331dd0",
+          "#4229f2",
+          "#9289f8"
+        ],
+        "template": "spear_stone_spear.png",
+        "mask_pixels": 47
+      }
+    }
+  },
+  "amethyst": {
+    "kind": "gem",
+    "anchor": "v116_amethyst.png",
+    "by_tool": {
+      "pickaxe": {
+        "levels": 9,
+        "ramp": [
+          "#42005b",
+          "#4b0066",
+          "#53006f",
+          "#5e007c",
+          "#6a008a",
+          "#710092",
+          "#8a00bd",
+          "#9f00e0",
+          "#d85aff"
+        ],
+        "template": "v116_jade_pickaxe.png",
+        "mask_pixels": 37
+      },
+      "shovel": {
+        "levels": 9,
+        "ramp": [
+          "#42005b",
+          "#4b0066",
+          "#53006f",
+          "#5e007c",
+          "#6a008a",
+          "#710092",
+          "#8a00bd",
+          "#9f00e0",
+          "#d85aff"
+        ],
+        "template": "v116_jade_shovel.png",
+        "mask_pixels": 28
+      },
+      "axe": {
+        "levels": 9,
+        "ramp": [
+          "#42005b",
+          "#4b0066",
+          "#53006f",
+          "#5e007c",
+          "#6a008a",
+          "#710092",
+          "#8a00bd",
+          "#9f00e0",
+          "#d85aff"
+        ],
+        "template": "v116_jade_axe.png",
+        "mask_pixels": 33
+      },
+      "hoe": {
+        "levels": 9,
+        "ramp": [
+          "#42005b",
+          "#4b0066",
+          "#53006f",
+          "#5e007c",
+          "#6a008a",
+          "#710092",
+          "#8a00bd",
+          "#9f00e0",
+          "#d85aff"
+        ],
+        "template": "v121_jade_hoe.png",
+        "mask_pixels": 20
+      },
+      "spear": {
+        "levels": 7,
+        "ramp": [
+          "#42005d",
+          "#4f0068",
+          "#5d007a",
+          "#6a008a",
+          "#750096",
+          "#9200c8",
+          "#d756ff"
+        ],
+        "template": "spear_stone_spear.png",
+        "mask_pixels": 47
+      }
+    }
+  },
+  "rosite": {
+    "kind": "ingot",
+    "anchor": "v116_rosite_ingot.png",
+    "by_tool": {
+      "pickaxe": {
+        "levels": 9,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#8e2c3c",
+          "#bc4343",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffffff"
+        ],
+        "template": "v116_jade_pickaxe.png",
+        "mask_pixels": 37
+      },
+      "shovel": {
+        "levels": 9,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#8e2c3c",
+          "#bc4343",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffffff"
+        ],
+        "template": "v116_jade_shovel.png",
+        "mask_pixels": 28
+      },
+      "axe": {
+        "levels": 9,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#8e2c3c",
+          "#bc4343",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffffff"
+        ],
+        "template": "v116_jade_axe.png",
+        "mask_pixels": 33
+      },
+      "hoe": {
+        "levels": 9,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#8e2c3c",
+          "#bc4343",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffffff"
+        ],
+        "template": "v121_jade_hoe.png",
+        "mask_pixels": 20
+      },
+      "spear": {
+        "levels": 7,
+        "ramp": [
+          "#5e2136",
+          "#5e2136",
+          "#8e2c3c",
+          "#bc4343",
+          "#f46c5a",
+          "#f46c5a",
+          "#ffa872"
+        ],
+        "template": "spear_stone_spear.png",
+        "mask_pixels": 47
+      }
+    }
+  }
+}

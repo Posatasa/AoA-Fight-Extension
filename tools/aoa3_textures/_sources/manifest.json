@@ -1,0 +1,359 @@
+{
+  "generated_by": "01_extract_sources.py",
+  "jars": {
+    "1165": "D:\\ao0a\\AoA3-1.16.5-3.6.11.jar",
+    "1211": "D:\\ao0a\\AoA3-1.21.1-3.7.16.1.jar",
+    "vanilla1165": "C:\\Users\\admin\\.gradle\\caches\\forge_gradle\\minecraft_repo\\versions\\1.16.5\\client-extra.jar"
+  },
+  "materials": {
+    "limonite": {
+      "anchor_texture": "assets/aoa3/textures/item/limonite_ingot.png",
+      "kind": "ingot",
+      "display_name": "Limonite Ingot",
+      "note": "褐铁，真锭；镐/锹/斧已是新风格，作为风格锚点"
+    },
+    "jade": {
+      "anchor_texture": "assets/aoa3/textures/item/jade.png",
+      "kind": "gem",
+      "display_name": "Jade",
+      "note": "翡翠，1.16.5 已是宝石形式；镐/锹/斧已是新风格"
+    },
+    "sapphire": {
+      "anchor_texture": "assets/aoa3/textures/item/sapphire.png",
+      "kind": "gem",
+      "display_name": "Sapphire",
+      "note": "蓝宝石，1.16.5 已是宝石形式；工具仍是旧风格"
+    },
+    "amethyst": {
+      "anchor_texture": "assets/aoa3/textures/item/amethyst.png",
+      "kind": "gem",
+      "display_name": "Amethyst",
+      "note": "紫晶，宝石形式；工具仍是旧风格"
+    },
+    "rosite": {
+      "anchor_texture": "assets/aoa3/textures/item/rosite_ingot.png",
+      "kind": "ingot",
+      "display_name": "Rosite Ingot",
+      "note": "玫石，真锭；工具仍是旧风格"
+    }
+  },
+  "residual": {
+    "jade_ingot": {
+      "reason": "1.16.5 遗留贴图，无 model / 无 lang；3.7.16 已移除",
+      "has_texture_116": true,
+      "has_model_116": false,
+      "has_lang_116": false,
+      "exists_in_3716": false
+    },
+    "sapphire_ingot": {
+      "reason": "1.16.5 遗留贴图，无 model / 无 lang；3.7.16 已移除",
+      "has_texture_116": true,
+      "has_model_116": false,
+      "has_lang_116": false,
+      "exists_in_3716": false
+    }
+  },
+  "files": [
+    {
+      "path": "_sources/v116_limonite_ingot.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/limonite_ingot.png",
+      "bytes": 257,
+      "sha256": "39ac3d4576a5478344251cb8b9f7e043be0de10cf660bb0cfd037733cd132014",
+      "role": "color_anchor"
+    },
+    {
+      "path": "_sources/v116_jade.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/jade.png",
+      "bytes": 269,
+      "sha256": "7d4e1ff5913b0d8421baa7440efa3ee97b35a211ced527c42447bd70f02b3243",
+      "role": "color_anchor"
+    },
+    {
+      "path": "_sources/v116_sapphire.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/sapphire.png",
+      "bytes": 3195,
+      "sha256": "68a21e751f7d3c3738a0cdece559920e029c3eca928dc8e56bab09f70c04448b",
+      "role": "color_anchor"
+    },
+    {
+      "path": "_sources/v116_amethyst.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/amethyst.png",
+      "bytes": 3169,
+      "sha256": "782fb218a0bc03bec6aedc6d1be97e38d7a18da33bed2232eb7f02e1f7fefb42",
+      "role": "color_anchor"
+    },
+    {
+      "path": "_sources/v116_rosite_ingot.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/rosite_ingot.png",
+      "bytes": 2912,
+      "sha256": "634a9c3e08a952c801f5a78ca6d6fc386a66fe785f34708224c2b438859b8ea3",
+      "role": "color_anchor"
+    },
+    {
+      "path": "_sources/v116_limonite_pickaxe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/limonite_pickaxe.png",
+      "bytes": 267,
+      "sha256": "6104e8e7c2e9c24fd18b2e1a327e95181003bcfec3185cb6e0eca2fdd309a19a",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v116_limonite_shovel.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/limonite_shovel.png",
+      "bytes": 258,
+      "sha256": "81863133afce6bc2feb3ac7a6ff34f66663662eda2186969829c9fc7da81fbe0",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v116_limonite_axe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/limonite_axe.png",
+      "bytes": 265,
+      "sha256": "e2b11ee5c7bd043bc08752a76355ff0343d32641d004d29e763ea837f17359f2",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v116_jade_pickaxe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/jade_pickaxe.png",
+      "bytes": 280,
+      "sha256": "623e5a67d359bd127131c479a51276fe602a60af892fee255f555560cdcb6a46",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v116_jade_shovel.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/jade_shovel.png",
+      "bytes": 270,
+      "sha256": "16f1c8dff83e364eee8dbfdbf6b24601779d87f08c071fd38b58e924e7b88f36",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v116_jade_axe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/jade_axe.png",
+      "bytes": 275,
+      "sha256": "ac72720de83c5deb33784cadc93ced15188f207aa0d9d9cd4494b5c6f8032b3a",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v116_sapphire_pickaxe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/sapphire_pickaxe.png",
+      "bytes": 2975,
+      "sha256": "d6e586f5750d03d5d41f0ceb1d06caa50a8948e3455503b602b227d0e40e1974",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_sapphire_shovel.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/sapphire_shovel.png",
+      "bytes": 2947,
+      "sha256": "cc29da8ab6eb788ef9f11970c323ea288de8f20f043cb1e66ee30ce95cc2feae",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_sapphire_axe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/sapphire_axe.png",
+      "bytes": 2975,
+      "sha256": "fab918a1b94f6eeeabdb806a92b0a86cb50656bfb57105a4ba9319d59e847032",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_amethyst_pickaxe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/amethyst_pickaxe.png",
+      "bytes": 2935,
+      "sha256": "9d7b2415d123686653536f5488732573c0af02a72bd1134529a73eab69e76bef",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_amethyst_shovel.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/amethyst_shovel.png",
+      "bytes": 2929,
+      "sha256": "8d423fbf1a817ec8cc6cd2c9b7039a2e16cd6fae51a70cac198b95627c2ba409",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_amethyst_axe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/amethyst_axe.png",
+      "bytes": 2940,
+      "sha256": "ddfbed29caad8f71bab5557d0f594ba1bad8b66f57c95c43e4d1755aa253a6f6",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_rosite_pickaxe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/rosite_pickaxe.png",
+      "bytes": 2929,
+      "sha256": "a9dc97ed84e5c04d5d90cb25a271396627233024f6dcb722cf028909a250fde9",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_rosite_shovel.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/rosite_shovel.png",
+      "bytes": 1637,
+      "sha256": "890cdd63a38abb37a29f88cf54e233a3b6cbfc50325e18e04503ea4a2e886c5f",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v116_rosite_axe.png",
+      "origin": "1.16.5:assets/aoa3/textures/item/rosite_axe.png",
+      "bytes": 320,
+      "sha256": "24b5074102bf3646d24d594d3430135354a5e4b5da851228e8b5fc4c3b058bc1",
+      "role": "recolor_target"
+    },
+    {
+      "path": "_sources/v121_limonite_hoe.png",
+      "origin": "1.21.1:assets/aoa3/textures/item/limonite_hoe.png",
+      "bytes": 259,
+      "sha256": "2ef19b1b79cc0799f8481d8d8f95fa5361366bc7ebf7329b8318fe592279fb67",
+      "role": "hoe_reference"
+    },
+    {
+      "path": "_sources/v121_jade_hoe.png",
+      "origin": "1.21.1:assets/aoa3/textures/item/jade_hoe.png",
+      "bytes": 272,
+      "sha256": "893ce31901c0fcfad1a61bbcce2a0c1efc73e8d8056a2492e5ee86e5d8b74cd2",
+      "role": "hoe_reference"
+    },
+    {
+      "path": "_sources/v121_limonite_pickaxe.png",
+      "origin": "1.21.1:assets/aoa3/textures/item/limonite_pickaxe.png",
+      "bytes": 267,
+      "sha256": "6104e8e7c2e9c24fd18b2e1a327e95181003bcfec3185cb6e0eca2fdd309a19a",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v121_jade_pickaxe.png",
+      "origin": "1.21.1:assets/aoa3/textures/item/jade_pickaxe.png",
+      "bytes": 280,
+      "sha256": "623e5a67d359bd127131c479a51276fe602a60af892fee255f555560cdcb6a46",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v121_limonite_axe.png",
+      "origin": "1.21.1:assets/aoa3/textures/item/limonite_axe.png",
+      "bytes": 265,
+      "sha256": "e2b11ee5c7bd043bc08752a76355ff0343d32641d004d29e763ea837f17359f2",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v121_jade_axe.png",
+      "origin": "1.21.1:assets/aoa3/textures/item/jade_axe.png",
+      "bytes": 275,
+      "sha256": "ac72720de83c5deb33784cadc93ced15188f207aa0d9d9cd4494b5c6f8032b3a",
+      "role": "style_reference"
+    },
+    {
+      "path": "_sources/v121_emberstone_hoe.png",
+      "origin": "1.21.1:assets/aoa3/textures/item/emberstone_hoe.png",
+      "bytes": 276,
+      "sha256": "bfcf8bbb5755fc00b55b870870e9b783106176d98f699e6b895c22e840966981",
+      "role": "hoe_reference"
+    },
+    {
+      "path": "_sources/spear_wooden_spear.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\wooden_spear.png",
+      "bytes": 191,
+      "sha256": "2d9c4a49c935331ec88236831607dc408ce6420337b0ecd70a081529e1c65f51",
+      "role": "spear_silhouette"
+    },
+    {
+      "path": "_sources/spear_stone_spear.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\stone_spear.png",
+      "bytes": 195,
+      "sha256": "5f71419de94284e12b3fc75afdf135af80c1be3c1f053754077fcd53f70f26c9",
+      "role": "spear_silhouette"
+    },
+    {
+      "path": "_sources/spear_iron_spear.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\iron_spear.png",
+      "bytes": 204,
+      "sha256": "dd147a088c206bac507bdeabd48abd5d00f78497d33e539e015f7c1c528b079a",
+      "role": "spear_silhouette"
+    },
+    {
+      "path": "_sources/spear_golden_spear.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\golden_spear.png",
+      "bytes": 201,
+      "sha256": "df81899c53da842a3e91dbbbf0f6b24420786df63cb3585ac6e62dda9ce5e37c",
+      "role": "spear_silhouette"
+    },
+    {
+      "path": "_sources/spear_diamond_spear.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\diamond_spear.png",
+      "bytes": 201,
+      "sha256": "fa6c967027edcae3bc31a6d81c6d4e846833f21f641a34aef6f9f68895ea5cfb",
+      "role": "spear_silhouette"
+    },
+    {
+      "path": "_sources/spear_netherite_spear.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\netherite_spear.png",
+      "bytes": 190,
+      "sha256": "9cf98d37a835fd007f8cd220b02e1d6cb431428d833f7ffc5ca72eab92d97e0a",
+      "role": "spear_silhouette"
+    },
+    {
+      "path": "_sources/v116_diamond_helmet.png",
+      "origin": "vanilla1165:assets/minecraft/textures/item/diamond_helmet.png",
+      "bytes": 168,
+      "sha256": "2f30d6b3503cf41cb01a0f9e5d3c57b0bb5fad3957820e5f10e33cda321c637c",
+      "role": "armor_template"
+    },
+    {
+      "path": "_sources/v116_diamond_chestplate.png",
+      "origin": "vanilla1165:assets/minecraft/textures/item/diamond_chestplate.png",
+      "bytes": 192,
+      "sha256": "1beef6f9e8031609fe5d95f79f2a752c45fee9d2f244b4666ca9459c097c1e38",
+      "role": "armor_template"
+    },
+    {
+      "path": "_sources/v116_diamond_leggings.png",
+      "origin": "vanilla1165:assets/minecraft/textures/item/diamond_leggings.png",
+      "bytes": 178,
+      "sha256": "f9c9bbe693d71f5b14b6c8e20fa9263108881edd2af55bd946f268f59c9f9053",
+      "role": "armor_template"
+    },
+    {
+      "path": "_sources/v116_diamond_boots.png",
+      "origin": "vanilla1165:assets/minecraft/textures/item/diamond_boots.png",
+      "bytes": 175,
+      "sha256": "8714f58c2a03425c38118646f6ecaf7a97a1b3b4b72d4ac8171f09249e6dd465",
+      "role": "armor_template"
+    },
+    {
+      "path": "_sources/v116_diamond_layer_1.png",
+      "origin": "vanilla1165:assets/minecraft/textures/models/armor/diamond_layer_1.png",
+      "bytes": 663,
+      "sha256": "68af37633678fb6e2820c066ad9a7f200098f7de62d9dc1dd2191e0fbe23fe3e",
+      "role": "armor_template"
+    },
+    {
+      "path": "_sources/v116_diamond_layer_2.png",
+      "origin": "vanilla1165:assets/minecraft/textures/models/armor/diamond_layer_2.png",
+      "bytes": 340,
+      "sha256": "32dc8c81c86cf6891c7344fc39f1aafbedeacd6db0370820c6fc74007197d61b",
+      "role": "armor_template"
+    },
+    {
+      "path": "_sources/spear_diamond_in_hand.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\diamond_spear_in_hand.png",
+      "bytes": 227,
+      "sha256": "b39edc6f9101da3a5a146d3827d50194cff0c41fb9723072f03274ce5aab3f7d",
+      "role": "spear_hand_template"
+    },
+    {
+      "path": "_sources/spear_stone_in_hand.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\stone_spear_in_hand.png",
+      "bytes": 223,
+      "sha256": "1934f2b64dead8dd501c55362e332e22ecac62d4123702fe3b6bf40919405634",
+      "role": "spear_hand_template"
+    },
+    {
+      "path": "_sources/spear_golden_in_hand.png",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\textures\\item\\golden_spear_in_hand.png",
+      "bytes": 227,
+      "sha256": "aab410fc455ec94d5b041e985e929eadbdbd87da38c6e96a0445feab682412fc",
+      "role": "spear_hand_template"
+    },
+    {
+      "path": "_sources/spear_in_hand.json",
+      "origin": "C:\\Users\\admin\\Documents\\GitHub\\Backported-Spears-1.16.5\\src\\main\\resources\\assets\\minecraft\\models\\item\\spear_in_hand.json",
+      "bytes": 1104,
+      "sha256": "3a68be177ce54d7f0f4fc5f379c2eb88ca5358b6f5faf279afb695fce7777f3c",
+      "role": "spear_hand_parent_model"
+    }
+  ]
+}

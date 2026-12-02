@@ -1,0 +1,77 @@
+{
+  "limonite": {
+    "levels": 7,
+    "ramp": [
+      "#561a2e",
+      "#7a2735",
+      "#a53f38",
+      "#c45a36",
+      "#ef914a",
+      "#ef914a",
+      "#ffd06d"
+    ],
+    "template": "spear_diamond_in_hand.png",
+    "mask_pixels": 53,
+    "anchor": "v116_limonite_ingot.png"
+  },
+  "jade": {
+    "levels": 7,
+    "ramp": [
+      "#162123",
+      "#223c3d",
+      "#275145",
+      "#337049",
+      "#3e9148",
+      "#62aa47",
+      "#90d653"
+    ],
+    "template": "spear_diamond_in_hand.png",
+    "mask_pixels": 53,
+    "anchor": "v116_jade.png"
+  },
+  "sapphire": {
+    "levels": 7,
+    "ramp": [
+      "#130c60",
+      "#1c1083",
+      "#251797",
+      "#2a1b9e",
+      "#331dd0",
+      "#4229f2",
+      "#9289f8"
+    ],
+    "template": "spear_diamond_in_hand.png",
+    "mask_pixels": 53,
+    "anchor": "v116_sapphire.png"
+  },
+  "amethyst": {
+    "levels": 7,
+    "ramp": [
+      "#42005d",
+      "#4f0068",
+      "#5d007a",
+      "#6a008a",
+      "#750096",
+      "#9200c8",
+      "#d756ff"
+    ],
+    "template": "spear_diamond_in_hand.png",
+    "mask_pixels": 53,
+    "anchor": "v116_amethyst.png"
+  },
+  "rosite": {
+    "levels": 7,
+    "ramp": [
+      "#5e2136",
+      "#5e2136",
+      "#8e2c3c",
+      "#bc4343",
+      "#f46c5a",
+      "#f46c5a",
+      "#ffa872"
+    ],
+    "template": "spear_diamond_in_hand.png",
+    "mask_pixels": 53,
+    "anchor": "v116_rosite_ingot.png"
+  }
+}
