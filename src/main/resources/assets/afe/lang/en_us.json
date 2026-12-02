@@ -64,5 +64,7 @@
   "item.afe.amethyst_spear": "Amethyst Spear",
   "item.afe.jade_spear": "Jade Spear",
   "item.afe.sapphire_spear": "Sapphire Spear",
-  "enchantment.minecraft.lunge": "Lunge"
+  "enchantment.minecraft.lunge": "Lunge",
+  "advancements.adventure.spear_many_mobs.title": "Mob Kabob",
+  "advancements.adventure.spear_many_mobs.description": "Hit five mobs in the same charge attack using the spear"
 }

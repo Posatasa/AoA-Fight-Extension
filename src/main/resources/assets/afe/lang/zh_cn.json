@@ -64,5 +64,7 @@
   "item.afe.amethyst_spear": "紫晶矛",
   "item.afe.jade_spear": "翡翠矛",
   "item.afe.sapphire_spear": "蓝宝石矛",
-  "enchantment.minecraft.lunge": "突进"
+  "enchantment.minecraft.lunge": "突进",
+  "advancements.adventure.spear_many_mobs.title": "生物串串香",
+  "advancements.adventure.spear_many_mobs.description": "用矛在一次冲锋攻击内命中五只生物"
 }

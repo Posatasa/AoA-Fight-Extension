@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "afe:wooden_spear",
+    "afe:stone_spear",
+    "afe:iron_spear",
+    "afe:golden_spear",
+    "afe:diamond_spear",
+    "afe:netherite_spear",
+    "afe:limonite_spear",
+    "afe:rosite_spear",
+    "afe:amethyst_spear",
+    "afe:jade_spear",
+    "afe:sapphire_spear"
+  ]
+}

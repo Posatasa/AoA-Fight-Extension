@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "afe:gold_spear"
+    }
+  ],
+  "result": {
+    "item": "minecraft:gold_nugget"
+  }
+}
