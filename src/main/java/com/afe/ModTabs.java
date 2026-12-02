@@ -75,6 +75,15 @@ public final class ModTabs {
             // Strict material ordering: limonite -> rosite -> amethyst -> jade -> sapphire.
             // Within each material the order is tool-first then weapon, matching the vanilla
             // creative tab convention: pickaxe, axe, shovel, sword, hoe, spear.
+            // Vanilla-material spears come first, in the conventional upgrade order.
+            addIfPresent(items, com.afe.spear.ModSpears.WOODEN_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.STONE_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.IRON_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.GOLDEN_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.DIAMOND_SPEAR);
+            addIfPresent(items, com.afe.spear.ModSpears.NETHERITE_SPEAR);
+            // Then the AoA materials: limonite -> rosite -> amethyst -> jade -> sapphire,
+            // tool first then weapon within each family.
             addIfPresent(items, com.afe.tool.ModHoes.LIMONITE_HOE);
             addIfPresent(items, com.afe.spear.ModSpears.LIMONITE_SPEAR);
             addIfPresent(items, com.afe.tool.ModHoes.ROSITE_HOE);
@@ -85,14 +94,6 @@ public final class ModTabs {
             addIfPresent(items, com.afe.spear.ModSpears.JADE_SPEAR);
             addIfPresent(items, com.afe.tool.ModHoes.SAPPHIRE_HOE);
             addIfPresent(items, com.afe.spear.ModSpears.SAPPHIRE_SPEAR);
-            // Vanilla-material spears have no AoA material to sort under; keep them last in
-            // the conventional tool upgrade order.
-            addIfPresent(items, com.afe.spear.ModSpears.WOODEN_SPEAR);
-            addIfPresent(items, com.afe.spear.ModSpears.STONE_SPEAR);
-            addIfPresent(items, com.afe.spear.ModSpears.IRON_SPEAR);
-            addIfPresent(items, com.afe.spear.ModSpears.GOLDEN_SPEAR);
-            addIfPresent(items, com.afe.spear.ModSpears.DIAMOND_SPEAR);
-            addIfPresent(items, com.afe.spear.ModSpears.NETHERITE_SPEAR);
         }
     };
 
