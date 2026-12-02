@@ -314,6 +314,8 @@ python integrate_into_afe.py    ← 最后同步进模组
 - 交付必须是**可验证的完整切片**，不是「我分析清楚了」
 - 改完必须 `gradle build` 通过 + `git commit`
 - 不确定就去查（源码、jar、字节码、映射表），不要猜
+- **不许自己升版本号**：没有用户明确命令，不动 `gradle.properties` 的 `mod_version`，不新增/替换 `dist/` 里的 jar
+- **只做本地提交，不要 push**：推送由用户自己完成（`origin/main` 可能长期落后于本地，这是正常的）
 
 ---
 
