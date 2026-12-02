@@ -1,7 +1,7 @@
 # 交接文档 — AoA Fight Extension（虚无世界战斗扩展）
 
 > 给下一位接手的 AI / 开发者。这份文档假设你**完全没有**此前的对话记忆。
-> 最后更新：2026-12-02，对应 commit `d29b8d8`，版本 1.0.3。
+> 最后更新：2026-12-02，版本 1.0.4（1.0.4 修复了 README 编码、装备铁砧修复、祭坛产出时机）。
 
 ---
 
@@ -15,8 +15,8 @@
 | 依赖 | Advent of Ascension 3 (AoA3) 3.6.11 |
 | 仓库 | `C:\Users\admin\Documents\GitHub\armor-trans-table` |
 | 分支 | `main` |
-| 版本 | `gradle.properties` → `mod_version=1.0.3` |
-| 产物 | `dist/afe-1.0.3.jar`、`dist/afe_aoa3_tools.zip`（资源包） |
+| 版本 | `gradle.properties` → `mod_version=1.0.4` |
+| 产物 | `dist/afe-1.0.4.jar`、`dist/afe_aoa3_tools.zip`（资源包） |
 
 ---
 
@@ -37,6 +37,7 @@ Set-Location 'C:\Users\admin\Documents\GitHub\armor-trans-table'
 - 必须加 `--offline`
 - gradle 路径容易手滑写错（`.cache` vs `.cache\gradle`），写错会报「不是可识别的 cmdlet」
 - 构建失败时看 `build.log` 里的 `error:` 行
+- **改版本号后必须 `clean build`**：`processResources` 的 `expand` 值不参与 up-to-date 检查，只跑 `build` 会把上一版的 `mods.toml` 打进新 jar（1.0.4 踩过）
 
 Python 解释器（有 Pillow / numpy）：
 
@@ -51,7 +52,7 @@ C:\Users\admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.
 ### 3.1 功能方块
 
 - **盔甲转化台** `armor_trans_table` + TileEntity + Container + GUI
-- **天象祭坛** `celestial_altar`：4 个天空仪式
+- **天象祭坛** `celestial_altar`：4 个天空仪式（开始时消耗输入并锁定槽位，**仪式结束后**才把产物放进槽位）
 - **铭刻工作台** `inscription_workbench`：符文铭刻
 
 ### 3.2 材料
@@ -74,6 +75,8 @@ C:\Users\admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.
 | 翡翠 jade / 紫晶 amethyst / 蓝宝石 sapphire | 钻石档 | 同上 |
 
 **关键**：1.16.5 的 `IArmorMaterial` 没有 `getArmorTexture`，必须在 `ModArmorItem` 里 override `IForgeItem#getArmorTexture`，路径 `afe:textures/models/armor/<name>_layer_N.png`。
+
+**修复**：`ModArmorMaterial#getRepairIngredient` 返回对应材料（褐铁/玫石用锭，三种宝石用宝石本体），与合成配方一致；`Ingredient` 必须懒解析（见 §7.6）。
 
 ### 3.5 矛（11 把）
 
@@ -111,6 +114,8 @@ C:\Users\admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.
 | 下界合金 | 1.15 | 1.2 | 0.4 | 8.75 | 4.6 |
 
 **绝对的坑**：`SpearState.movement` 必须由 `SpearServerEvents.onPlayerTick` 每刻记录。一旦漏掉，玩家速度恒为 0，冲锋只有「目标主动撞过来」时才有伤害。这个 bug 已经踩过两次。
+
+**修复**：5 把 AoA 矛的 `AoATier#getRepairIngredient` 返回对应锭/宝石；6 把原版材质矛走 `ItemTier`，一直正常。
 
 ### 3.6 5 把锄
 
@@ -280,6 +285,12 @@ python integrate_into_afe.py    ← 最后同步进模组
 尝试过用 `IPackFinder` + `ResourcePackList.addPackFinder` 自动启用内置资源包，能编译但**游戏里没生效**，已全部回滚。相关代码已删除。
 
 现在的方案是**手动安装的独立资源包** `dist/afe_aoa3_tools.zip`，玩家丢进 `resourcepacks/` 即可。
+
+### 7.6 装备不能在铁砧修复
+
+`IArmorMaterial#getRepairIngredient` 与 `IItemTier#getRepairIngredient` 返回 `Ingredient.EMPTY` 会**静默**关闭铁砧的材料修复——`ArmorItem#isValidRepairItem` 和 `TieredItem#isValidRepairItem` 都直接委托给材质/等级，编译期没有任何提示（1.0.4 已修）。
+
+解析必须**懒加载**：盔甲材质与矛的 tier 都在模组构造函数 / 物品注册事件里创建，此时物品注册表里还没有其他模组的物品，急着 `ForgeRegistries.ITEMS.getValue` 只会拿到 `null` 并把空表缓存下来。
 
 ---
 

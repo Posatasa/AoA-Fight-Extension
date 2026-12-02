@@ -121,6 +121,13 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         protected void onContentsChanged(int slot) {
             CelestialAltarTile.this.setChanged();
         }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            // The slot is emptied when a ritual starts and refilled when it ends; accepting an item
+            // mid-ritual would let the completion overwrite (and delete) it.
+            return !CelestialAltarTile.this.isRitualActive();
+        }
     };
 
     private final LazyOptional<IItemHandler> cap = LazyOptional.of(() -> handler);
@@ -128,6 +135,8 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
     private boolean lastPowered = false;
     private int ritualTicks = -1;
     private int ritualType = -1;
+    /** Result of the running ritual; moved into the slot only once the animation is over. */
+    private ItemStack pendingResult = ItemStack.EMPTY;
 
     public CelestialAltarTile() {
         super(ModTileEntities.CELESTIAL_ALTAR.get());
@@ -154,7 +163,7 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
     }
 
     private void tryStartRitual() {
-        if (ritualTicks >= 0) {
+        if (ritualTicks >= 0 || !this.pendingResult.isEmpty()) {
             return;
         }
         int y = this.worldPosition.getY();
@@ -186,7 +195,8 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         } else {
             result = ModItems.STARMARK_INGOT.get();
         }
-        this.handler.setStackInSlot(0, new ItemStack(result, stack.getCount()));
+        this.pendingResult = new ItemStack(result, stack.getCount());
+        this.handler.setStackInSlot(0, ItemStack.EMPTY);
         this.ritualType = type;
         this.ritualTicks = 0;
         this.setChanged();
@@ -200,23 +210,15 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
             return;
         }
         if (!(this.level instanceof ServerWorld)) {
-            this.ritualTicks = -1;
+            // Defensive: a server-only ticker should never land here, but the pending result must
+            // still be delivered instead of silently dropped.
+            finishRitual();
             return;
         }
         ServerWorld world = (ServerWorld) this.level;
         int t = this.ritualTicks;
-        int total;
-        if (this.ritualType == TYPE_SUN) {
-            total = SUN_TOTAL;
-        } else if (this.ritualType == TYPE_EARTH) {
-            total = EARTH_TOTAL;
-        } else if (this.ritualType == TYPE_MOON) {
-            total = MOON_TOTAL;
-        } else {
-            total = STAR_TOTAL;
-        }
-        if (t >= total) {
-            this.ritualTicks = -1;
+        if (t >= totalTicks()) {
+            finishRitual();
             return;
         }
 
@@ -235,6 +237,43 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         }
 
         this.ritualTicks++;
+    }
+
+    /** Total length of the running ritual in ticks. 0 means the type is invalid, so it ends at once. */
+    private int totalTicks() {
+        if (this.ritualType == TYPE_SUN) {
+            return SUN_TOTAL;
+        }
+        if (this.ritualType == TYPE_EARTH) {
+            return EARTH_TOTAL;
+        }
+        if (this.ritualType == TYPE_MOON) {
+            return MOON_TOTAL;
+        }
+        if (this.ritualType == TYPE_STAR) {
+            return STAR_TOTAL;
+        }
+        return 0;
+    }
+
+    /**
+     * Ends the ritual and hands the result over. The ingot only appears in the slot once the
+     * animation is over, so it cannot be taken out while the ritual is still playing.
+     */
+    private void finishRitual() {
+        ItemStack result = this.pendingResult;
+        this.pendingResult = ItemStack.EMPTY;
+        this.ritualTicks = -1;
+        this.ritualType = -1;
+        if (!result.isEmpty()) {
+            if (this.handler.getStackInSlot(0).isEmpty()) {
+                this.handler.setStackInSlot(0, result);
+            } else {
+                // Only reachable through /data or a hand-edited save; never delete the result.
+                spawnDrop(result);
+            }
+        }
+        this.setChanged();
     }
 
     // ------------------------------------------------------------- solar ritual
@@ -551,15 +590,24 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
     // -------------------------------------------------------------- container
 
     public void dropContents() {
-        if (this.level != null && !this.level.isClientSide) {
-            ItemStack stack = this.handler.getStackInSlot(0);
-            if (!stack.isEmpty()) {
-                double x = this.worldPosition.getX() + 0.5D;
-                double y = this.worldPosition.getY() + 0.5D;
-                double z = this.worldPosition.getZ() + 0.5D;
-                this.level.addFreshEntity(new ItemEntity(this.level, x, y, z, stack));
-            }
+        if (this.level == null || this.level.isClientSide) {
+            return;
         }
+        // A ritual in progress has already consumed its input, so its result is dropped as well.
+        ItemStack pending = this.pendingResult;
+        this.pendingResult = ItemStack.EMPTY;
+        spawnDrop(pending);
+        spawnDrop(this.handler.getStackInSlot(0));
+    }
+
+    private void spawnDrop(ItemStack stack) {
+        if (stack.isEmpty() || this.level == null) {
+            return;
+        }
+        double x = this.worldPosition.getX() + 0.5D;
+        double y = this.worldPosition.getY() + 0.5D;
+        double z = this.worldPosition.getZ() + 0.5D;
+        this.level.addFreshEntity(new ItemEntity(this.level, x, y, z, stack));
     }
 
     @Override
@@ -581,6 +629,9 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         tag.putInt("ritual", this.ritualTicks);
         tag.putInt("type", this.ritualType);
         tag.putBoolean("powered", this.lastPowered);
+        if (!this.pendingResult.isEmpty()) {
+            tag.put("pending", this.pendingResult.serializeNBT());
+        }
         return tag;
     }
 
@@ -593,6 +644,14 @@ public class CelestialAltarTile extends TileEntity implements INamedContainerPro
         this.ritualTicks = tag.contains("ritual") ? tag.getInt("ritual") : -1;
         this.ritualType = tag.contains("type") ? tag.getInt("type") : -1;
         this.lastPowered = tag.getBoolean("powered");
+        this.pendingResult = tag.contains("pending")
+                ? ItemStack.of(tag.getCompound("pending")) : ItemStack.EMPTY;
+        if (this.ritualTicks < 0 && !this.pendingResult.isEmpty()
+                && this.handler.getStackInSlot(0).isEmpty()) {
+            // Defensive: never lose a result if the saved state is inconsistent.
+            this.handler.setStackInSlot(0, this.pendingResult);
+            this.pendingResult = ItemStack.EMPTY;
+        }
     }
 
     @Override

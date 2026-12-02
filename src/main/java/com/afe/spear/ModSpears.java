@@ -5,6 +5,9 @@ import com.afe.spear.items.SpearItem;
 import net.minecraft.item.IItemTier;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemTier;
+import net.minecraft.item.Items;
+import net.minecraft.item.crafting.Ingredient;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
@@ -46,23 +49,23 @@ public final class ModSpears {
     // ---- AoA materials: iron profile for limonite/rosite, diamond profile for the three gems ----
 
     public static final RegistryObject<Item> LIMONITE_SPEAR = ITEMS.register("limonite_spear",
-            () -> Spears.createSpear(new AoATier(250, 2.0F, 2, 14), 0.95F, 0.95F, 0.6F, 2.5F, 8.0F, 4.5F, 5.1F, 11.25F, 4.6F,
+            () -> Spears.createSpear(new AoATier(250, 2.0F, 2, 14, "aoa3:limonite_ingot"), 0.95F, 0.95F, 0.6F, 2.5F, 8.0F, 4.5F, 5.1F, 11.25F, 4.6F,
                     Spears.SPEAR_HIT, Spears.SPEAR_ATTACK, Spears.SPEAR_USE, false));
 
     public static final RegistryObject<Item> ROSITE_SPEAR = ITEMS.register("rosite_spear",
-            () -> Spears.createSpear(new AoATier(250, 2.0F, 2, 14), 0.95F, 0.95F, 0.6F, 2.5F, 8.0F, 4.5F, 5.1F, 11.25F, 4.6F,
+            () -> Spears.createSpear(new AoATier(250, 2.0F, 2, 14, "aoa3:rosite_ingot"), 0.95F, 0.95F, 0.6F, 2.5F, 8.0F, 4.5F, 5.1F, 11.25F, 4.6F,
                     Spears.SPEAR_HIT, Spears.SPEAR_ATTACK, Spears.SPEAR_USE, false));
 
     public static final RegistryObject<Item> AMETHYST_SPEAR = ITEMS.register("amethyst_spear",
-            () -> Spears.createSpear(new AoATier(1561, 3.0F, 3, 10), 1.05F, 1.075F, 0.5F, 3.0F, 7.5F, 4.0F, 5.1F, 10.0F, 4.6F,
+            () -> Spears.createSpear(new AoATier(1561, 3.0F, 3, 10, "aoa3:amethyst"), 1.05F, 1.075F, 0.5F, 3.0F, 7.5F, 4.0F, 5.1F, 10.0F, 4.6F,
                     Spears.SPEAR_HIT, Spears.SPEAR_ATTACK, Spears.SPEAR_USE, false));
 
     public static final RegistryObject<Item> JADE_SPEAR = ITEMS.register("jade_spear",
-            () -> Spears.createSpear(new AoATier(1561, 3.0F, 3, 10), 1.05F, 1.075F, 0.5F, 3.0F, 7.5F, 4.0F, 5.1F, 10.0F, 4.6F,
+            () -> Spears.createSpear(new AoATier(1561, 3.0F, 3, 10, "aoa3:jade"), 1.05F, 1.075F, 0.5F, 3.0F, 7.5F, 4.0F, 5.1F, 10.0F, 4.6F,
                     Spears.SPEAR_HIT, Spears.SPEAR_ATTACK, Spears.SPEAR_USE, false));
 
     public static final RegistryObject<Item> SAPPHIRE_SPEAR = ITEMS.register("sapphire_spear",
-            () -> Spears.createSpear(new AoATier(1561, 3.0F, 3, 10), 1.05F, 1.075F, 0.5F, 3.0F, 7.5F, 4.0F, 5.1F, 10.0F, 4.6F,
+            () -> Spears.createSpear(new AoATier(1561, 3.0F, 3, 10, "aoa3:sapphire"), 1.05F, 1.075F, 0.5F, 3.0F, 7.5F, 4.0F, 5.1F, 10.0F, 4.6F,
                     Spears.SPEAR_HIT, Spears.SPEAR_ATTACK, Spears.SPEAR_USE, false));
 
     private ModSpears() {
@@ -74,12 +77,17 @@ public final class ModSpears {
         private final float damageBonus;
         private final int level;
         private final int enchantment;
+        /** Registry id of the item that repairs this spear (e.g. {@code aoa3:jade}). */
+        private final String repairItemId;
+        /** Resolved on first use; see {@link #getRepairIngredient()}. */
+        private Ingredient repairIngredient;
 
-        private AoATier(int uses, float damageBonus, int level, int enchantment) {
+        private AoATier(int uses, float damageBonus, int level, int enchantment, String repairItemId) {
             this.uses = uses;
             this.damageBonus = damageBonus;
             this.level = level;
             this.enchantment = enchantment;
+            this.repairItemId = repairItemId;
         }
 
         @Override
@@ -107,9 +115,22 @@ public final class ModSpears {
             return this.enchantment;
         }
 
+        /**
+         * The item that repairs this spear in an anvil. {@code TieredItem#isValidRepairItem} delegates
+         * to the tier, so {@link Ingredient#EMPTY} would silently disable anvil repair.
+         *
+         * <p>Lazy for the same reason as {@code ModArmorMaterial}: the tier is built while the item
+         * registry is still being filled, when another mod's item may not be queryable yet.</p>
+         */
         @Override
-        public net.minecraft.item.crafting.Ingredient getRepairIngredient() {
-            return net.minecraft.item.crafting.Ingredient.EMPTY;
+        public Ingredient getRepairIngredient() {
+            if (this.repairIngredient == null) {
+                Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(this.repairItemId));
+                if (item != null && item != Items.AIR) {
+                    this.repairIngredient = Ingredient.of(item);
+                }
+            }
+            return this.repairIngredient == null ? Ingredient.EMPTY : this.repairIngredient;
         }
     }
 }
