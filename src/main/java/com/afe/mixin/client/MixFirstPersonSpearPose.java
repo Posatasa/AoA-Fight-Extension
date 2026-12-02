@@ -1,9 +1,9 @@
 package com.afe.mixin.client;
 
-import com.mojang.blaze3d.matrix.MatrixStack;
 import com.afe.spear.client.SpearAnimation;
 import com.afe.spear.client.SpearsClient;
 import com.afe.spear.items.SpearItem;
+import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.client.renderer.FirstPersonRenderer;
@@ -12,36 +12,45 @@ import net.minecraft.client.renderer.model.ItemCameraTransforms;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
+import net.minecraft.util.HandSide;
 import net.minecraft.util.math.vector.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * First-person charge + stab poses. Posing at {@code renderItem} HEAD is safe because
- * {@code renderArmWithItem} pushes/pops the same MatrixStack around each call.
+ * First-person charge + stab poses.
  *
- * <p>Ported from the working 1.16.5 Backported-Spears project. Method names use the official
- * mappings only; the refmap rewrites them to SRG.</p>
+ * <p>Ported from the working 1.16.5 Backported-Spears project. Posing at {@code renderItem} HEAD is
+ * safe because {@code renderArmWithItem} pushes/pops the same MatrixStack around each call.</p>
+ *
+ * <p>Method names use the official mappings only; {@code afe.refmap.json} rewrites them to SRG.</p>
  */
 @Mixin(FirstPersonRenderer.class)
 public abstract class MixFirstPersonSpearPose {
 
-    // swingProgress is the 3rd float argument of renderArmWithItem (tickDelta, pitch, swing,
-    // equipProgress). Zeroing it while a spear is held suppresses the vanilla sword swing; the
-    // stab pose below reads the real value back through getAttackAnim().
-    @ModifyVariable(
-            method = "renderArmWithItem(Lnet/minecraft/client/entity/player/AbstractClientPlayerEntity;FFLnet/minecraft/util/Hand;FLnet/minecraft/item/ItemStack;FLcom/mojang/blaze3d/matrix/MatrixStack;Lnet/minecraft/client/renderer/IRenderTypeBuffer;I)V",
-            at = @At("HEAD"), ordinal = 2, argsOnly = true, require = 0)
-    private float afe$suppressSwordSwing(float swingProgress) {
+    /**
+     * Cancel the vanilla sword-swing transform at its source.
+     *
+     * <p>Overwriting {@code renderArmWithItem}'s {@code swingProgress} local was not reliable: the
+     * attack transform could still win over the spear's thrust pose for the first few frames, which
+     * is the bug the reference project fixed on 2026-12-02. Cancelling
+     * {@code applyItemArmAttackTransform} removes the transform entirely instead.</p>
+     */
+    @Inject(
+            method = "applyItemArmAttackTransform(Lcom/mojang/blaze3d/matrix/MatrixStack;Lnet/minecraft/util/HandSide;F)V",
+            at = @At("HEAD"), cancellable = true, require = 1)
+    private void afe$cancelVanillaSwordSwing(MatrixStack matrixStack, HandSide handSide,
+                                             float swingProgress, CallbackInfo ci) {
         ClientPlayerEntity player = Minecraft.getInstance().player;
-        if (player != null && (player.getMainHandItem().getItem() instanceof SpearItem
-                || player.getItemInHand(Hand.OFF_HAND).getItem() instanceof SpearItem)) {
-            return 0.0F;
+        if (player == null) {
+            return;
         }
-        return swingProgress;
+        Hand hand = handSide == player.getMainArm() ? Hand.MAIN_HAND : Hand.OFF_HAND;
+        if (player.getItemInHand(hand).getItem() instanceof SpearItem) {
+            ci.cancel();
+        }
     }
 
     @Inject(
@@ -89,6 +98,7 @@ public abstract class MixFirstPersonSpearPose {
             return;
         }
 
+        // Left-click stab: replay the 1.20.1 thrust curve using the real swing progress.
         float swing = entity.getAttackAnim(Minecraft.getInstance().getFrameTime());
         if (swing <= 0.0F) {
             return;
