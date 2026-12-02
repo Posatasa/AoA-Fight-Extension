@@ -24,5 +24,7 @@ public final class Afe {
 
         Spears.init();
         PacketHandler.register();
+        // Force the advancement criterion to exist before datapacks load.
+        com.afe.spear.advancement.SpearMobsTrigger.INSTANCE.getId();
     }
 }
